@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -26,7 +27,6 @@
 
     body {
       min-height: 100vh;
-      min-height: 100dvh;
       font-family: Arial, Helvetica, sans-serif;
       color: var(--ink);
       background: #edf4ed;
@@ -34,9 +34,8 @@
 
     .page {
       min-height: 100vh;
-      min-height: 100dvh;
       display: grid;
-      grid-template-columns: minmax(330px, 1fr) minmax(380px, 0.9fr);
+      grid-template-columns: minmax(330px, 1fr) minmax(380px, .9fr);
       background: #f7faf7;
     }
 
@@ -49,40 +48,7 @@
       flex-direction: column;
       justify-content: space-between;
       color: white;
-      background: linear-gradient(
-        145deg,
-        #154f27 0%,
-        #2e7d32 48%,
-        #689d50 100%
-      );
-      isolation: isolate;
-    }
-
-    .welcome::before,
-    .welcome::after {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      border-radius: 50%;
-      pointer-events: none;
-    }
-
-    .welcome::before {
-      width: 760px;
-      height: 380px;
-      left: -150px;
-      bottom: -190px;
-      background: rgba(184, 220, 151, .2);
-      transform: rotate(-12deg);
-    }
-
-    .welcome::after {
-      width: 690px;
-      height: 330px;
-      right: -250px;
-      bottom: -225px;
-      background: rgba(9, 65, 31, .25);
-      transform: rotate(12deg);
+      background: linear-gradient(145deg, #154f27, #2e7d32 48%, #689d50);
     }
 
     .brand {
@@ -92,7 +58,6 @@
       color: white;
       font-size: 26px;
       font-weight: 800;
-      letter-spacing: -.5px;
       text-decoration: none;
     }
 
@@ -105,10 +70,6 @@
       color: var(--green-dark);
       background: white;
       font-size: 24px;
-    }
-
-    .brand-name {
-      color: white;
     }
 
     .brand-name span {
@@ -128,8 +89,6 @@
       background: rgba(255,255,255,.09);
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: .7px;
-      text-transform: uppercase;
       margin-bottom: 19px;
     }
 
@@ -137,7 +96,6 @@
       max-width: 500px;
       font-size: clamp(34px, 4vw, 54px);
       line-height: 1.08;
-      letter-spacing: -1.2px;
       margin-bottom: 18px;
     }
 
@@ -153,14 +111,11 @@
       font-size: 12px;
     }
 
-    /* FORMULÁRIO */
-
     .login-side {
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 38px clamp(22px, 4vw, 60px);
-      min-width: 0;
     }
 
     .login-card {
@@ -170,7 +125,7 @@
       background: white;
       border: 1px solid #e6ece6;
       border-radius: 18px;
-      box-shadow: 0 12px 40px rgba(31, 68, 37, .09);
+      box-shadow: 0 12px 40px rgba(31,68,37,.09);
     }
 
     .logo-wrap {
@@ -180,7 +135,6 @@
     }
 
     .logo {
-      display: block;
       width: 100px;
       height: 74px;
       object-fit: contain;
@@ -208,7 +162,6 @@
     .field label {
       display: block;
       margin-bottom: 8px;
-      color: #38433a;
       font-size: 13px;
       font-weight: 700;
     }
@@ -249,7 +202,6 @@
       color: #637066;
       cursor: pointer;
       font-size: 18px;
-      padding: 3px;
     }
 
     .forgot-row {
@@ -267,10 +219,6 @@
       font-weight: 700;
     }
 
-    .text-link:hover {
-      text-decoration: underline;
-    }
-
     .submit-button {
       width: 100%;
       min-height: 48px;
@@ -281,11 +229,15 @@
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: background .2s;
     }
 
     .submit-button:hover {
       background: var(--green-dark);
+    }
+
+    .submit-button:disabled {
+      opacity: .6;
+      cursor: wait;
     }
 
     .divider {
@@ -311,15 +263,17 @@
       font-size: 12px;
     }
 
-    .signup button {
+    .signup a {
       display: block;
       margin: 8px auto 0;
-      border: 0;
-      background: transparent;
       color: var(--orange);
       font-weight: 800;
-      cursor: pointer;
+      text-decoration: none;
       font-size: 14px;
+    }
+
+    .signup a:hover {
+      text-decoration: underline;
     }
 
     .message {
@@ -337,11 +291,9 @@
       display: block;
     }
 
-    /* TABLETS E CELULARES */
-
     @media (max-width: 850px) {
       .page {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: 1fr;
       }
 
       .welcome {
@@ -390,34 +342,28 @@
 <body>
   <main class="page">
 
-    <!-- LADO VERDE -->
     <section class="welcome">
-
-      <a class="brand" href="index.html" aria-label="AgroTrator - início">
+      <a class="brand" href="index.html">
         <span class="brand-mark">🌱</span>
         <span class="brand-name">Agro<span>Trator</span></span>
       </a>
 
       <div class="welcome-copy">
         <div class="eyebrow">Gestão agrícola</div>
-
         <h1>Seu campo, sua frota, tudo sob controle.</h1>
-
         <p>
-          Organize seus tratores, acompanhe a manutenção e tenha
-          as informações da sua operação agrícola em um só lugar.
+          Organize seus tratores, acompanhe a manutenção
+          e tenha as informações da sua operação agrícola
+          em um só lugar.
         </p>
       </div>
 
       <div class="welcome-foot">
         AgroTrator · Gestão inteligente da sua frota
       </div>
-
     </section>
 
-    <!-- LADO DO LOGIN -->
     <section class="login-side">
-
       <div class="login-card">
 
         <div class="logo-wrap">
@@ -430,7 +376,6 @@
         </div>
 
         <h2>Bem-vindo!</h2>
-
         <p class="subtitle">
           Entre na sua conta para continuar.
         </p>
@@ -439,11 +384,9 @@
 
           <div class="field">
             <label for="email">E-mail</label>
-
             <input
               type="email"
               id="email"
-              name="email"
               placeholder="Digite seu e-mail"
               autocomplete="username"
               required
@@ -452,12 +395,10 @@
 
           <div class="field">
             <label for="senha">Senha</label>
-
             <div class="password-wrap">
               <input
                 type="password"
                 id="senha"
-                name="senha"
                 placeholder="Digite sua senha"
                 autocomplete="current-password"
                 required
@@ -477,10 +418,12 @@
               class="text-link"
               id="forgot-password"
               type="button"
-            >Esqueceu a senha?</button>
+            >
+              Esqueceu a senha?
+            </button>
           </div>
 
-          <button class="submit-button" type="submit">
+          <button class="submit-button" id="entrar" type="submit">
             Entrar
           </button>
 
@@ -488,75 +431,129 @@
 
           <div class="signup">
             Ainda não possui uma conta?
-
-            <button id="create-account" type="button">
-              Criar Conta
-            </button>
+            <a href="cadastro.html">Criar Conta</a>
           </div>
 
           <div class="message" id="message" role="status"></div>
 
         </form>
       </div>
-
     </section>
   </main>
 
-  <script>
-    const passwordInput = document.getElementById("senha");
-    const message = document.getElementById("message");
+  <script type="module">
+    import { createClient } from
+      "https://esm.sh/@supabase/supabase-js@2";
 
-    // Mostrar ou ocultar a senha
+    // COLOQUE AQUI OS DADOS DO SEU PROJETO SUPABASE
+
+    const SUPABASE_URL = "https://oxsoryqudbkgzafhmbry.supabase.co";
+
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_uopbSnchvNx9cmm1FIOqcg_p_eLyO1B";
+
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const formulario = document.getElementById("login-form");
+    const emailInput = document.getElementById("email");
+    const senhaInput = document.getElementById("senha");
+    const message = document.getElementById("message");
+    const botaoEntrar = document.getElementById("entrar");
+
+    function mostrarMensagem(texto) {
+      message.textContent = texto;
+      message.classList.add("show");
+    }
+
+    // Mostrar ou ocultar senha
     document
       .getElementById("toggle-password")
       .addEventListener("click", function () {
+        const mostrar = senhaInput.type === "password";
 
-        const show = passwordInput.type === "password";
-
-        passwordInput.type = show ? "text" : "password";
+        senhaInput.type = mostrar ? "text" : "password";
 
         this.setAttribute(
           "aria-label",
-          show ? "Ocultar senha" : "Mostrar senha"
+          mostrar ? "Ocultar senha" : "Mostrar senha"
         );
       });
 
-    // Ao entrar, abre a página principal
+    // Fazer login verdadeiro
+    formulario.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      message.classList.remove("show");
+
+      if (
+        SUPABASE_URL === "COLE_AQUI_A_URL_DO_PROJETO" ||
+        SUPABASE_PUBLISHABLE_KEY === "COLE_AQUI_SUA_CHAVE_PUBLICA"
+      ) {
+        mostrarMensagem("Você ainda precisa colocar a URL e a chave pública do Supabase no código.");
+        return;
+      }
+
+      const email = emailInput.value.trim();
+      const senha = senhaInput.value;
+
+      botaoEntrar.disabled = true;
+      botaoEntrar.textContent = "Entrando...";
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: senha
+      });
+
+      if (error) {
+        mostrarMensagem("Não foi possível entrar: " + error.message);
+        botaoEntrar.disabled = false;
+        botaoEntrar.textContent = "Entrar";
+        return;
+      }
+
+      if (data.session) {
+        window.location.href = "./principal.html";
+      }
+    });
+
+    // Recuperação de senha
     document
-      .getElementById("login-form")
-      .addEventListener("submit", function (event) {
+      .getElementById("forgot-password")
+      .addEventListener("click", async function () {
+        const email = emailInput.value.trim();
 
-        event.preventDefault();
-
-        if (!this.checkValidity()) {
-          this.reportValidity();
+        if (!email) {
+          mostrarMensagem("Digite seu e-mail antes de solicitar a recuperação da senha.");
           return;
         }
 
-        window.location.href = "./principal.html";
+        const { error } = await supabase.auth.resetPasswordForEmail(
+          email,
+          {
+            redirectTo: window.location.origin +
+              window.location.pathname.replace(
+                /[^/]*$/,
+                "redefinir-senha.html"
+              )
+          }
+        );
+
+        if (error) {
+          mostrarMensagem("Erro ao enviar recuperação: " + error.message);
+        } else {
+          mostrarMensagem("Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.");
+        }
       });
 
-    // Recuperação de senha demonstrativa
-    document
-      .getElementById("forgot-password")
-      .addEventListener("click", function () {
+    // Verificar se já existe uma sessão
+    const { data: sessao } = await supabase.auth.getSession();
 
-        message.textContent =
-          "A recuperação de senha precisa ser conectada ao sistema de cadastro.";
-
-        message.classList.add("show");
-      });
-
-    // Cadastro demonstrativo
-    document
-      .getElementById("create-account")
-      .addEventListener("click", function () {
-
-        message.textContent =
-          "Conecte este botão à página de cadastro do projeto.";
-
-        message.classList.add("show");
-      });
+    if (sessao.session) {
+      window.location.href = "./principal.html";
+    }
   </script>
 </body>
 </html>

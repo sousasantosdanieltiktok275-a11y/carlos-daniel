@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroTrator - Criar Conta</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #edf4ed;
+      color: #26332a;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 430px;
+      padding: 32px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(31,68,37,.10);
+    }
+
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    p {
+      text-align: center;
+      color: #6d786f;
+      margin-bottom: 25px;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 7px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      height: 46px;
+      padding: 10px;
+      border: 1px solid #d4ded5;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    button {
+      width: 100%;
+      height: 48px;
+      margin-top: 22px;
+      border: none;
+      border-radius: 8px;
+      background: #2e7d32;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: .6;
+      cursor: wait;
+    }
+
+    .message {
+      display: none;
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      background: #edf4ed;
+      color: #1e5d2a;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .message.show {
+      display: block;
+    }
+
+    .back {
+      display: block;
+      margin-top: 20px;
+      text-align: center;
+      color: #2e7d32;
+      text-decoration: none;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+    <h1>🌱 AgroTrator</h1>
+    <p>Crie sua conta para começar a organizar sua frota.</p>
+
+    <form id="cadastro-form">
+
+      <label for="nome">Nome completo</label>
+      <input type="text" id="nome"
+        placeholder="Digite seu nome" required>
+
+      <label for="email">E-mail</label>
+      <input type="email" id="email"
+        placeholder="Digite seu e-mail" required>
+
+      <label for="senha">Senha</label>
+      <input type="password" id="senha"
+        placeholder="Crie uma senha com pelo menos 6 caracteres"
+        minlength="6" required>
+
+      <label for="confirmar-senha">Confirmar senha</label>
+      <input type="password" id="confirmar-senha"
+        placeholder="Digite a senha novamente"
+        minlength="6" required>
+
+      <button type="submit" id="botao">
+        Criar minha conta
+      </button>
+
+      <div class="message" id="message" role="status"></div>
+
+    </form>
+
+    <a class="back" href="home.html">Voltar para entrar</a>
+  </main>
+
+  <script type="module">
+
+    import { createClient } from
+      "https://esm.sh/@supabase/supabase-js@2";
+
+    // 1. URL DO SEU PROJETO
+    const SUPABASE_URL =
+      "https://oxsoryqudbkgzafhmbry.supabase.co";
+
+    // 2. CHAVE PUBLICA DO SEU PROJETO
+    const SUPABASE_PUBLISHABLE_KEY =
+      "sb_publishable_uopbSnchvNx9cmm1FIOqcg_p_eLyO1B";
+
+    // CONEXAO COM SUPABASE
+    const supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
+
+    const formulario =
+      document.getElementById("cadastro-form");
+
+    const mensagem =
+      document.getElementById("message");
+
+    const botao =
+      document.getElementById("botao");
+
+    function mostrarMensagem(texto) {
+      mensagem.textContent = texto;
+      mensagem.classList.add("show");
+    }
+
+    formulario.addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+      mensagem.classList.remove("show");
+
+      const nome =
+        document.getElementById("nome").value.trim();
+
+      const email =
+        document.getElementById("email").value.trim().toLowerCase();
+
+      const senha =
+        document.getElementById("senha").value;
+
+      const confirmar =
+        document.getElementById("confirmar-senha").value;
+
+      if (senha !== confirmar) {
+        mostrarMensagem("As senhas não são iguais.");
+        return;
+      }
+
+      if (senha.length < 6) {
+        mostrarMensagem("A senha precisa ter pelo menos 6 caracteres.");
+        return;
+      }
+
+      if (SUPABASE_PUBLISHABLE_KEY === "COLE_SUA_CHAVE_PUBLICA_AQUI") {
+        mostrarMensagem("Ainda falta colocar a chave pública do Supabase.");
+        return;
+      }
+
+      botao.disabled = true;
+      botao.textContent = "Criando conta...";
+
+      try {
+
+        const { data, error } = await supabase.auth.signUp({
+
+          email: email,
+          password: senha,
+
+          options: {
+            data: {
+              full_name: nome
+            },
+
+            emailRedirectTo:
+              new URL("home.html", window.location.href).href
+          }
+
+        });
+
+        if (error) {
+          mostrarMensagem("Erro ao cadastrar: " + error.message);
+          return;
+        }
+
+        if (data.user && !data.session) {
+          mostrarMensagem(
+            "Cadastro realizado! Confira seu e-mail e clique no link de confirmação para ativar sua conta."
+          );
+        } else {
+          mostrarMensagem(
+            "Conta criada com sucesso! Você já pode entrar."
+          );
+        }
+
+      } catch (erro) {
+
+        console.error(erro);
+
+        mostrarMensagem(
+          "Erro de conexão. Confira a URL, a chave e sua internet."
+        );
+
+      } finally {
+
+        botao.disabled = false;
+        botao.textContent = "Criar minha conta";
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>
