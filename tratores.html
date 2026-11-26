@@ -7,297 +7,68 @@
 <title>AgroTrator - Meus Tratores</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: Arial, sans-serif;
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#f3f6f3;color:#26352a}
+header{height:70px;background:#176b38;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+header h2{font-size:23px}
+header button{background:white;color:#176b38;border:none;padding:10px 18px;border-radius:7px;cursor:pointer;font-weight:bold}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+aside{width:245px;flex-shrink:0;background:white;padding:25px 15px;border-right:1px solid #ddd}
+.brand{font-size:21px;font-weight:bold;color:#176b38;margin:0 10px 30px}
+.menu-titulo{font-size:11px;color:#8a968d;text-transform:uppercase;margin:0 10px 12px}
+aside a{display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:6px;color:#34483a;text-decoration:none;border-radius:8px;font-size:14px}
+aside a:hover,aside a.active{background:#e4f2e8;color:#176b38;font-weight:bold}
+.icone{width:22px;text-align:center;font-size:18px}
+main{flex:1;min-width:0;padding:35px}
+.topo{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.topo h1{font-size:28px;margin-bottom:7px}
+.topo p{color:#718075}
+.botao{background:#176b38;color:white;border:none;padding:13px 20px;border-radius:7px;cursor:pointer;font-weight:bold}
+.botao:hover{background:#10542b}
+.botao:disabled{opacity:.6;cursor:wait}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:18px;margin-bottom:25px}
+.card{background:white;padding:22px;border-radius:10px;box-shadow:0 2px 8px #0000000a}
+.card p{color:#718075;margin-bottom:10px}
+.card h2{color:#176b38;font-size:27px}
+.painel{background:white;border-radius:10px;padding:24px;box-shadow:0 2px 8px #0000000a}
+.painel-topo{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:20px}
+input,select{padding:12px;border:1px solid #d5ddd7;border-radius:7px;outline:none;width:100%}
+input:focus,select:focus{border-color:#176b38}
+#pesquisa{max-width:300px}
+.tabela{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:15px 12px;text-align:left;border-bottom:1px solid #eee}
+th{background:#f5f8f5;color:#536257}
+.acoes{display:flex;gap:8px}
+.editar,.excluir{border:none;padding:8px 11px;border-radius:5px;cursor:pointer}
+.editar{background:#e7f1ff;color:#1859a8}
+.excluir{background:#ffe8e8;color:#b42323}
+#mensagem,#erro-form{margin:15px 0;font-size:14px}
+.erro{color:#b42323}
+.vazio{text-align:center;padding:35px;color:#718075}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:100;align-items:center;justify-content:center;padding:15px}
+.modal.open{display:flex}
+.modal-conteudo{background:white;width:100%;max-width:520px;padding:28px;border-radius:12px;max-height:90vh;overflow-y:auto}
+.modal-conteudo h2{margin-bottom:20px}
+.campo{margin-bottom:15px}
+.campo label{display:block;margin-bottom:7px;font-weight:bold}
+.botoes{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+.cancelar{background:#e9ece9;color:#333;border:none;padding:12px 18px;border-radius:7px;cursor:pointer}
+
+@media(max-width:850px){
+.layout{display:block}
+aside{width:100%;display:flex;overflow-x:auto;padding:10px;align-items:center;gap:5px}
+.brand,.menu-titulo{display:none}
+aside nav{display:flex;gap:5px}
+aside a{white-space:nowrap;margin:0;padding:11px 12px}
+main{padding:18px}
+.cards{grid-template-columns:1fr}
 }
-
-body {
-    background: #f3f6f3;
-    color: #26352a;
-}
-
-header {
-    height: 70px;
-    background: #176b38;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 30px;
-}
-
-header h2 {
-    font-size: 23px;
-}
-
-header button {
-    background: white;
-    color: #176b38;
-    border: none;
-    padding: 10px 18px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.layout {
-    display: flex;
-    min-height: calc(100vh - 70px);
-}
-
-aside {
-    width: 230px;
-    background: white;
-    padding: 25px 15px;
-    border-right: 1px solid #ddd;
-}
-
-aside a {
-    display: block;
-    padding: 14px;
-    margin-bottom: 8px;
-    color: #34483a;
-    text-decoration: none;
-    border-radius: 7px;
-}
-
-aside a:hover,
-aside a.active {
-    background: #e4f2e8;
-    color: #176b38;
-}
-
-main {
-    flex: 1;
-    padding: 35px;
-}
-
-.topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 25px;
-}
-
-.topo h1 {
-    font-size: 28px;
-    margin-bottom: 7px;
-}
-
-.topo p {
-    color: #718075;
-}
-
-.botao {
-    background: #176b38;
-    color: white;
-    border: none;
-    padding: 13px 20px;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.botao:hover {
-    background: #10542b;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(150px, 1fr));
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.card {
-    background: white;
-    padding: 22px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px #0000000a;
-}
-
-.card p {
-    color: #718075;
-    margin-bottom: 10px;
-}
-
-.card h2 {
-    color: #176b38;
-    font-size: 27px;
-}
-
-.painel {
-    background: white;
-    border-radius: 10px;
-    padding: 24px;
-    box-shadow: 0 2px 8px #0000000a;
-}
-
-.painel-topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-    flex-wrap: wrap;
-    margin-bottom: 20px;
-}
-
-input, select {
-    padding: 12px;
-    border: 1px solid #d5ddd7;
-    border-radius: 7px;
-    outline: none;
-    width: 100%;
-}
-
-input:focus, select:focus {
-    border-color: #176b38;
-}
-
-#pesquisa {
-    max-width: 300px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th, td {
-    padding: 15px 12px;
-    text-align: left;
-    border-bottom: 1px solid #eee;
-}
-
-th {
-    background: #f5f8f5;
-    color: #536257;
-}
-
-.acoes {
-    display: flex;
-    gap: 8px;
-}
-
-.editar, .excluir {
-    border: none;
-    padding: 8px 11px;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-.editar {
-    background: #e7f1ff;
-    color: #1859a8;
-}
-
-.excluir {
-    background: #ffe8e8;
-    color: #b42323;
-}
-
-#mensagem {
-    margin: 15px 0;
-    font-size: 14px;
-}
-
-.vazio {
-    text-align: center;
-    padding: 35px;
-    color: #718075;
-}
-
-.modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: #0008;
-    z-index: 100;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-}
-
-.modal.open {
-    display: flex;
-}
-
-.modal-conteudo {
-    background: white;
-    width: 100%;
-    max-width: 520px;
-    padding: 28px;
-    border-radius: 12px;
-    max-height: 90vh;
-    overflow-y: auto;
-}
-
-.modal-conteudo h2 {
-    margin-bottom: 20px;
-}
-
-.campo {
-    margin-bottom: 15px;
-}
-
-.campo label {
-    display: block;
-    margin-bottom: 7px;
-    font-weight: bold;
-}
-
-.botoes {
-    display: flex;
-    justify-content: flex-end;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.cancelar {
-    background: #e9ece9;
-    color: #333;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-@media(max-width: 750px) {
-    .layout {
-        display: block;
-    }
-
-    aside {
-        width: 100%;
-        display: flex;
-        overflow-x: auto;
-        padding: 10px;
-    }
-
-    aside a {
-        white-space: nowrap;
-    }
-
-    main {
-        padding: 18px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .tabela {
-        overflow-x: auto;
-    }
-
-    table {
-        min-width: 650px;
-    }
+@media(max-width:500px){
+header{padding:0 15px}
+header h2{font-size:19px}
+.topo h1{font-size:24px}
+.painel{padding:15px}
 }
 </style>
 </head>
@@ -312,105 +83,83 @@ th {
 <div class="layout">
 
 <aside>
-    <a href="principal.html">Início</a>
-    <a href="tratores.html" class="active">Meus tratores</a>
-    <a href="mapa.html">Mapa</a>
-    <a href="abastecimento.html">Abastecimento</a>
-    <a href="manutenção.html">Manutenção</a>
-    <a href="oficina.html">Oficina</a>
-    <a href="historico.html">Histórico</a>
-    <a href="relatorios.html">Relatórios</a>
-    <a href="perfil.html">Meu perfil</a>
+    <div class="brand">🌱 AgroTrator</div>
+    <div class="menu-titulo">Menu principal</div>
+    <nav>
+        <a href="principal.html"><span class="icone">🏠</span> Início</a>
+        <a href="tratores.html" class="active"><span class="icone">🚜</span> Meus tratores</a>
+        <a href="manutencao.html"><span class="icone">🔧</span> Manutenção</a>
+        <a href="abastecimento.html"><span class="icone">⛽</span> Abastecimento</a>
+        <a href="oficina.html"><span class="icone">🛠️</span> Oficina</a>
+        <a href="mapa.html"><span class="icone">📍</span> GPS e mapa</a>
+        <a href="historico.html"><span class="icone">📋</span> Histórico</a>
+        <a href="relatorios.html"><span class="icone">📊</span> Relatórios</a>
+        <a href="perfil.html"><span class="icone">👤</span> Meu perfil</a>
+    </nav>
 </aside>
 
 <main>
 
-    <div class="topo">
-        <div>
-            <h1>Meus tratores</h1>
-            <p>Gerencie os tratores cadastrados na sua conta.</p>
-        </div>
+<div class="topo">
+    <div>
+        <h1>Meus tratores</h1>
+        <p>Gerencie os tratores cadastrados na sua conta.</p>
+    </div>
+    <button class="botao" id="add-tractor">+ Cadastrar trator</button>
+</div>
 
-        <button class="botao" id="add-tractor">
-            + Cadastrar trator
-        </button>
+<div class="cards">
+    <div class="card">
+        <p>Total de tratores</p>
+        <h2 id="total">0</h2>
+    </div>
+    <div class="card">
+        <p>Marcas cadastradas</p>
+        <h2 id="marcas">0</h2>
+    </div>
+    <div class="card">
+        <p>Modelos cadastrados</p>
+        <h2 id="modelos">0</h2>
+    </div>
+</div>
+
+<div class="painel">
+    <div class="painel-topo">
+        <h2>Minha frota</h2>
+        <input type="search" id="pesquisa" placeholder="Pesquisar trator...">
     </div>
 
-    <div class="cards">
-        <div class="card">
-            <p>Total de tratores</p>
-            <h2 id="total">0</h2>
-        </div>
+    <p id="mensagem"></p>
 
-        <div class="card">
-            <p>Marcas cadastradas</p>
-            <h2 id="marcas">0</h2>
-        </div>
-
-        <div class="card">
-            <p>Modelos cadastrados</p>
-            <h2 id="modelos">0</h2>
-        </div>
+    <div class="tabela">
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Marca</th>
+                    <th>Modelo</th>
+                    <th>Ano</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody id="lista-tratores">
+                <tr><td colspan="5" class="vazio">Carregando tratores...</td></tr>
+            </tbody>
+        </table>
     </div>
-
-    <div class="painel">
-
-        <div class="painel-topo">
-            <h2>Minha frota</h2>
-            <input
-                type="search"
-                id="pesquisa"
-                placeholder="Pesquisar trator..."
-            >
-        </div>
-
-        <p id="mensagem"></p>
-
-        <div class="tabela">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Nome</th>
-                        <th>Marca</th>
-                        <th>Modelo</th>
-                        <th>Ano</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-
-                <tbody id="lista-tratores">
-                    <tr>
-                        <td colspan="5" class="vazio">
-                            Carregando tratores...
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-    </div>
+</div>
 
 </main>
 </div>
 
-<!-- JANELA DE CADASTRO -->
-
 <div class="modal" id="tractor-modal">
-
     <div class="modal-conteudo">
-
         <h2 id="titulo-modal">Cadastrar trator</h2>
 
         <form id="tractor-form">
-
             <div class="campo">
                 <label for="nome">Nome do trator</label>
-                <input
-                    type="text"
-                    id="nome"
-                    placeholder="Ex.: Meu trator"
-                    required
-                >
+                <input type="text" id="nome" placeholder="Ex.: Meu trator" required>
             </div>
 
             <div class="campo">
@@ -427,96 +176,50 @@ th {
 
             <div class="campo">
                 <label for="modelo">Modelo</label>
-                <input
-                    type="text"
-                    id="modelo"
-                    placeholder="Ex.: 6110"
-                    required
-                >
+                <input type="text" id="modelo" placeholder="Ex.: 6110" required>
             </div>
 
             <div class="campo">
                 <label for="ano">Ano</label>
-                <input
-                    type="number"
-                    id="ano"
-                    min="1900"
-                    max="2100"
-                    placeholder="Ex.: 2022"
-                    required
-                >
+                <input type="number" id="ano" min="1900" max="2100" placeholder="Ex.: 2022" required>
             </div>
 
-            <p id="erro-form"></p>
+            <p id="erro-form" class="erro"></p>
 
             <div class="botoes">
-                <button
-                    type="button"
-                    class="cancelar"
-                    id="cancel-modal"
-                >
-                    Cancelar
-                </button>
-
-                <button type="submit" class="botao" id="salvar">
-                    Salvar trator
-                </button>
+                <button type="button" class="cancelar" id="cancel-modal">Cancelar</button>
+                <button type="submit" class="botao" id="salvar">Salvar trator</button>
             </div>
-
         </form>
-
     </div>
 </div>
 
 <script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-import { createClient } from
-"https://esm.sh/@supabase/supabase-js@2";
+const SUPABASE_URL = "https://oxsoryqudbkgzafhmbry.supabase.co";
 
-// =================================
-// 1. CONFIGURAÇÃO DO SUPABASE
-// =================================
+// MANTENHA A MESMA CHAVE PUBLICÁVEL QUE JÁ ESTAVA NO SEU ARQUIVO
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uopbSnchvNx9cmm1FIOqcg_p_eLyO1B";
 
-const SUPABASE_URL =
-"https://oxsoryqudbkgzafhmbry.supabase.co";
-
-const SUPABASE_PUBLISHABLE_KEY =
-"sb_publishable_uopbSnchvNx9cmm1FIOqcg_p_eLyO1B";
-
-const supabase = createClient(
-    SUPABASE_URL,
-    SUPABASE_PUBLISHABLE_KEY
-);
-
-// =================================
-// 2. ELEMENTOS DA PÁGINA
-// =================================
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const modal = document.getElementById("tractor-modal");
 const form = document.getElementById("tractor-form");
 const mensagem = document.getElementById("mensagem");
 const lista = document.getElementById("lista-tratores");
+const erroForm = document.getElementById("erro-form");
 
 let tratores = [];
 let tratorEditando = null;
 let usuarioAtual = null;
 
-// =================================
-// 3. ABRIR E FECHAR CADASTRO
-// =================================
-
 function openModal() {
     form.reset();
     tratorEditando = null;
-
-    document.getElementById("titulo-modal").textContent =
-        "Cadastrar trator";
-
-    document.getElementById("salvar").textContent =
-        "Salvar trator";
-
-    document.getElementById("erro-form").textContent = "";
-
+    erroForm.textContent = "";
+    document.getElementById("titulo-modal").textContent = "Cadastrar trator";
+    document.getElementById("salvar").textContent = "Salvar trator";
     modal.classList.add("open");
 }
 
@@ -524,22 +227,14 @@ function closeModal() {
     modal.classList.remove("open");
 }
 
-document.getElementById("add-tractor")
-    .addEventListener("click", openModal);
-
-document.getElementById("cancel-modal")
-    .addEventListener("click", closeModal);
-
-// =================================
-// 4. VERIFICAR USUÁRIO CONECTADO
-// =================================
+document.getElementById("add-tractor").addEventListener("click", openModal);
+document.getElementById("cancel-modal").addEventListener("click", closeModal);
 
 async function verificarUsuario() {
-
-    const { data, error } = await supabase.auth.getUser();
+    const {data,error} = await supabase.auth.getUser();
 
     if (error || !data.user) {
-        window.location.href = "home.html";
+        window.location.replace("home.html");
         return false;
     }
 
@@ -547,80 +242,46 @@ async function verificarUsuario() {
     return true;
 }
 
-// =================================
-// 5. CARREGAR TRATORES
-// =================================
-
 async function carregarTratores() {
-
     mensagem.textContent = "Carregando seus tratores...";
 
-    const { data, error } = await supabase
+    const {data,error} = await supabase
         .from("tratores")
         .select("*")
-        .order("created_at", { ascending: false });
+        .eq("user_id",usuarioAtual.id)
+        .order("created_at",{ascending:false});
 
     if (error) {
-        mensagem.textContent =
-            "Erro ao carregar: " + error.message;
+        mensagem.textContent = "Erro ao carregar: " + error.message;
         return;
     }
 
     tratores = data || [];
-
     mostrarTratores();
     atualizarResumo();
-
     mensagem.textContent = "";
 }
 
-// =================================
-// 6. MOSTRAR TRATORES NA TABELA
-// =================================
-
 function mostrarTratores() {
+    const pesquisa = document.getElementById("pesquisa").value.toLowerCase();
 
-    const pesquisa = document
-        .getElementById("pesquisa")
-        .value
-        .toLowerCase();
-
-    const filtrados = tratores.filter(trator => {
-
-        return (
-            String(trator.nome || "").toLowerCase().includes(pesquisa) ||
-            String(trator.marca || "").toLowerCase().includes(pesquisa) ||
-            String(trator.modelo || "").toLowerCase().includes(pesquisa)
-        );
-    });
+    const filtrados = tratores.filter(trator =>
+        String(trator.nome || "").toLowerCase().includes(pesquisa) ||
+        String(trator.marca || "").toLowerCase().includes(pesquisa) ||
+        String(trator.modelo || "").toLowerCase().includes(pesquisa)
+    );
 
     lista.innerHTML = "";
 
-    if (filtrados.length === 0) {
-
-        lista.innerHTML = `
-            <tr>
-                <td colspan="5" class="vazio">
-                    Nenhum trator encontrado.
-                </td>
-            </tr>
-        `;
-
+    if (!filtrados.length) {
+        lista.innerHTML = '<tr><td colspan="5" class="vazio">Nenhum trator encontrado.</td></tr>';
         return;
     }
 
     filtrados.forEach(trator => {
-
         const linha = document.createElement("tr");
 
-        const valores = [
-            trator.nome,
-            trator.marca,
-            trator.modelo,
-            trator.ano
-        ];
-
-        valores.forEach(valor => {
+        [trator.nome,trator.marca,trator.modelo,trator.ano].forEach(valor => {
             const celula = document.createElement("td");
             celula.textContent = valor ?? "";
             linha.appendChild(celula);
@@ -632,51 +293,32 @@ function mostrarTratores() {
         const editar = document.createElement("button");
         editar.className = "editar";
         editar.textContent = "Editar";
-        editar.addEventListener("click", () => editarTrator(trator));
+        editar.addEventListener("click",() => editarTrator(trator));
 
         const excluir = document.createElement("button");
         excluir.className = "excluir";
         excluir.textContent = "Excluir";
-        excluir.addEventListener("click", () => excluirTrator(trator.id));
+        excluir.addEventListener("click",() => excluirTrator(trator.id));
 
-        acoes.appendChild(editar);
-        acoes.appendChild(excluir);
+        acoes.append(editar,excluir);
         linha.appendChild(acoes);
-
         lista.appendChild(linha);
     });
 }
 
-// =================================
-// 7. ATUALIZAR RESUMO
-// =================================
-
 function atualizarResumo() {
-
-    document.getElementById("total").textContent =
-        tratores.length;
-
-    document.getElementById("marcas").textContent =
-        new Set(tratores.map(t => t.marca)).size;
-
-    document.getElementById("modelos").textContent =
-        new Set(tratores.map(t => t.modelo)).size;
+    document.getElementById("total").textContent = tratores.length;
+    document.getElementById("marcas").textContent = new Set(tratores.map(t => t.marca)).size;
+    document.getElementById("modelos").textContent = new Set(tratores.map(t => t.modelo)).size;
 }
 
-// =================================
-// 8. CADASTRAR OU EDITAR
-// =================================
-
-form.addEventListener("submit", async function(event) {
-
+form.addEventListener("submit",async event => {
     event.preventDefault();
 
     const nome = document.getElementById("nome").value.trim();
     const marca = document.getElementById("marca").value;
     const modelo = document.getElementById("modelo").value.trim();
     const ano = Number(document.getElementById("ano").value);
-
-    const erroForm = document.getElementById("erro-form");
     const botaoSalvar = document.getElementById("salvar");
 
     if (!nome || !marca || !modelo || !ano) {
@@ -688,87 +330,51 @@ form.addEventListener("submit", async function(event) {
     botaoSalvar.textContent = "Salvando...";
     erroForm.textContent = "";
 
-    let resultado;
+    try {
+        let resultado;
 
-    if (tratorEditando) {
+        if (tratorEditando) {
+            resultado = await supabase.from("tratores")
+                .update({nome,marca,modelo,ano})
+                .eq("id",tratorEditando)
+                .eq("user_id",usuarioAtual.id);
+        } else {
+            resultado = await supabase.from("tratores")
+                .insert({user_id:usuarioAtual.id,nome,marca,modelo,ano});
+        }
 
-        resultado = await supabase
-            .from("tratores")
-            .update({
-                nome,
-                marca,
-                modelo,
-                ano
-            })
-            .eq("id", tratorEditando);
+        if (resultado.error) throw resultado.error;
 
-    } else {
+        closeModal();
+        await carregarTratores();
 
-        resultado = await supabase
-            .from("tratores")
-            .insert({
-                user_id: usuarioAtual.id,
-                nome,
-                marca,
-                modelo,
-                ano
-            });
+    } catch (error) {
+        erroForm.textContent = "Erro ao salvar: " + error.message;
+    } finally {
+        botaoSalvar.disabled = false;
+        botaoSalvar.textContent = tratorEditando ? "Salvar alterações" : "Salvar trator";
     }
-
-    botaoSalvar.disabled = false;
-    botaoSalvar.textContent = tratorEditando
-        ? "Salvar alterações"
-        : "Salvar trator";
-
-    if (resultado.error) {
-        erroForm.textContent =
-            "Erro ao salvar: " + resultado.error.message;
-        return;
-    }
-
-    closeModal();
-    await carregarTratores();
-
 });
 
-// =================================
-// 9. EDITAR TRATOR
-// =================================
-
 function editarTrator(trator) {
-
     tratorEditando = trator.id;
-
     document.getElementById("nome").value = trator.nome;
     document.getElementById("marca").value = trator.marca;
     document.getElementById("modelo").value = trator.modelo;
     document.getElementById("ano").value = trator.ano;
-
-    document.getElementById("titulo-modal").textContent =
-        "Editar trator";
-
-    document.getElementById("salvar").textContent =
-        "Salvar alterações";
-
+    document.getElementById("titulo-modal").textContent = "Editar trator";
+    document.getElementById("salvar").textContent = "Salvar alterações";
+    erroForm.textContent = "";
     modal.classList.add("open");
 }
 
-// =================================
-// 10. EXCLUIR TRATOR
-// =================================
-
 async function excluirTrator(id) {
+    if (!confirm("Tem certeza que deseja excluir este trator?")) return;
 
-    const confirmar = confirm(
-        "Tem certeza que deseja excluir este trator?"
-    );
-
-    if (!confirmar) return;
-
-    const { error } = await supabase
-        .from("tratores")
+    const {error} = await supabase.from("tratores")
         .delete()
-        .eq("id", id);
+        .eq("id",id)
+        .eq("user_id",usuarioAtual.id);
 
     if (error) {
         alert("Erro ao excluir: " + error.message);
@@ -778,45 +384,26 @@ async function excluirTrator(id) {
     await carregarTratores();
 }
 
-// =================================
-// 11. PESQUISAR TRATORES
-// =================================
+document.getElementById("pesquisa").addEventListener("input",mostrarTratores);
 
-document.getElementById("pesquisa")
-    .addEventListener("input", mostrarTratores);
+document.getElementById("sair").addEventListener("click",async () => {
+    const {error} = await supabase.auth.signOut();
 
-// =================================
-// 12. SAIR DA CONTA
-// =================================
+    if (error) {
+        alert("Não foi possível sair: " + error.message);
+        return;
+    }
 
-document.getElementById("sair")
-    .addEventListener("click", async function() {
-
-        const { error } = await supabase.auth.signOut();
-
-        if (error) {
-            alert("Não foi possível sair: " + error.message);
-            return;
-        }
-
-        window.location.href = "home.html";
-    });
-
-// =================================
-// 13. INICIAR A PÁGINA
-// =================================
+    window.location.href = "home.html";
+});
 
 async function iniciarPagina() {
-
     const conectado = await verificarUsuario();
-
     if (!conectado) return;
-
     await carregarTratores();
 }
 
 iniciarPagina();
-
 </script>
 
 </body>
