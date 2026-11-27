@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -7,694 +8,278 @@
 
 <style>
 :root {
-  --green: #2e7d32;
-  --dark: #1d5e2a;
-  --light: #e8f4e9;
-  --orange: #f57c00;
-  --page: #f4f6f4;
-  --ink: #202a23;
-  --muted: #6d776f;
-  --border: #e2e9e2;
-  --shadow: 0 4px 16px rgba(25,53,31,.07);
+  --green:#2e7d32;
+  --dark:#1d5e2a;
+  --light:#e8f4e9;
+  --orange:#f57c00;
+  --page:#f4f6f4;
+  --ink:#202a23;
+  --muted:#6d776f;
+  --border:#e2e9e2;
+  --shadow:0 4px 16px rgba(25,53,31,.07);
 }
-
-* {
-  box-sizing: border-box;
-}
-
+* { box-sizing:border-box; }
 body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--page);
-  color: var(--ink);
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--page);
+  color:var(--ink);
 }
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, select {
-  font: inherit;
-}
-
-button {
-  cursor: pointer;
-}
-
+a { color:inherit;text-decoration:none; }
+button,select { font:inherit; }
+button { cursor:pointer; }
 .app {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 250px minmax(0,1fr);
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
 }
-
 .sidebar {
-  background: #fff;
-  border-right: 1px solid var(--border);
-  min-height: 100vh;
-  padding: 27px 18px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
+  background:#fff;
+  border-right:1px solid var(--border);
+  min-height:100vh;
+  padding:27px 18px 22px;
+  display:flex;
+  flex-direction:column;
+  gap:30px;
 }
-
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 0 9px;
-  font-size: 23px;
-  font-weight: 800;
-  color: var(--dark);
-  white-space: nowrap;
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 9px;
+  font-size:23px;
+  font-weight:800;
+  color:var(--dark);
+  white-space:nowrap;
 }
-
 .brand-mark {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--light);
-  font-size: 24px;
+  width:43px;height:43px;
+  display:grid;place-items:center;
+  border-radius:12px;
+  background:var(--light);
+  font-size:24px;
 }
-
-.brand-name span {
-  color: var(--orange);
-}
-
+.brand-name span { color:var(--orange); }
 .nav-label {
-  padding: 0 12px;
-  margin: 0 0 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #98a19a;
-  font-size: 11px;
-  font-weight: 800;
+  padding:0 12px;
+  margin:0 0 10px;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:#98a19a;
+  font-size:11px;
+  font-weight:800;
 }
-
-.nav-list {
-  display: grid;
-  gap: 7px;
-}
-
+.nav-list { display:grid;gap:7px; }
 .nav-link {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-height: 47px;
-  padding: 0 13px;
-  color: #566158;
-  border-radius: 10px;
-  font-size: 14px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-height:47px;
+  padding:0 13px;
+  color:#566158;
+  border-radius:10px;
+  font-size:14px;
 }
-
-.nav-link:hover {
-  background: #f2f7f2;
-  color: var(--dark);
-}
-
-.nav-link.active {
-  color: var(--dark);
-  background: var(--light);
-  font-weight: 700;
-}
-
-.nav-icon {
-  width: 25px;
-  text-align: center;
-  font-size: 20px;
-}
-
-.sidebar-bottom {
-  margin-top: auto;
-}
-
+.nav-link:hover { background:#f2f7f2;color:var(--dark); }
+.nav-link.active { color:var(--dark);background:var(--light);font-weight:700; }
+.nav-icon { width:25px;text-align:center;font-size:20px; }
+.sidebar-bottom { margin-top:auto; }
 .help-card {
-  padding: 17px;
-  border-radius: 13px;
-  background: #f1f7f1;
-  border: 1px solid #e0ecdf;
+  padding:17px;
+  border-radius:13px;
+  background:#f1f7f1;
+  border:1px solid #e0ecdf;
 }
-
-.help-card strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 7px;
-}
-
-.help-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 0 0 13px;
-}
-
-.help-card a {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.main-column {
-  min-width: 0;
-}
-
+.help-card strong { display:block;font-size:14px;margin-bottom:7px; }
+.help-card p { color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 13px; }
+.help-card a { color:var(--green);font-size:12px;font-weight:800; }
+.main-column { min-width:0; }
 .topbar {
-  min-height: 82px;
-  padding: 0 clamp(22px,3vw,48px);
-  background: #fff;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
+  min-height:82px;
+  padding:0 clamp(22px,3vw,48px);
+  background:#fff;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:18px;
 }
-
-.page-heading small {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 5px;
-}
-
-.page-heading strong {
-  font-size: 18px;
-}
-
-.user-top {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
+.page-heading small { display:block;color:var(--muted);font-size:12px;margin-bottom:5px; }
+.page-heading strong { font-size:18px; }
+.user-top { display:flex;align-items:center;gap:11px; }
 .avatar {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--dark);
-  background: #e4f1e5;
-  font-weight: 800;
-  font-size: 14px;
+  width:43px;height:43px;border-radius:50%;
+  display:grid;place-items:center;
+  color:var(--dark);background:#e4f1e5;
+  font-weight:800;font-size:14px;
 }
-
-.user-top strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-
-.user-top span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-}
-
+.user-top strong { display:block;font-size:13px;margin-bottom:4px; }
+.user-top span { display:block;color:var(--muted);font-size:11px; }
 .content {
-  width: 100%;
-  max-width: 1700px;
-  margin: 0 auto;
-  padding: 30px clamp(22px,3vw,48px) 48px;
+  width:100%;max-width:1700px;margin:0 auto;
+  padding:30px clamp(22px,3vw,48px) 48px;
 }
-
 .intro {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
-  margin-bottom: 24px;
+  display:flex;justify-content:space-between;
+  align-items:flex-start;gap:20px;margin-bottom:24px;
 }
-
 .eyebrow {
-  color: var(--green);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 800;
-  margin-bottom: 9px;
+  color:var(--green);font-size:11px;text-transform:uppercase;
+  letter-spacing:1px;font-weight:800;margin-bottom:9px;
 }
-
-h1 {
-  font-size: clamp(28px,2.5vw,36px);
-  margin: 0 0 9px;
-  letter-spacing: -.5px;
-}
-
-.intro p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0;
-  max-width: 740px;
-}
-
-.filters {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.filters label {
-  font-size: 12px;
-  font-weight: 800;
-  color: #526055;
-}
-
+h1 { font-size:clamp(28px,2.5vw,36px);margin:0 0 9px;letter-spacing:-.5px; }
+.intro p { color:var(--muted);font-size:14px;line-height:1.6;margin:0;max-width:740px; }
+.filters { display:flex;align-items:center;gap:10px;flex-wrap:wrap; }
+.filters label { font-size:12px;font-weight:800;color:#526055; }
 .filters select {
-  min-height: 41px;
-  padding: 0 12px;
-  border: 1px solid #d5ded6;
-  border-radius: 8px;
-  color: var(--ink);
-  background: #fff;
+  min-height:41px;padding:0 12px;
+  border:1px solid #d5ded6;border-radius:8px;
+  color:var(--ink);background:#fff;
 }
-
 .btn {
-  border: 0;
-  border-radius: 9px;
-  padding: 12px 16px;
-  font-size: 13px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  border:0;border-radius:9px;padding:12px 16px;
+  font-size:13px;font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
 }
-
-.btn-green {
-  background: var(--green);
-  color: #fff;
-}
-
-.btn-green:hover {
-  background: var(--dark);
-}
-
+.btn-green { background:var(--green);color:#fff; }
+.btn-green:hover { background:var(--dark); }
+.btn:disabled { opacity:.6;cursor:wait; }
 .stats {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: 15px;
-  margin-bottom: 22px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;margin-bottom:22px;
 }
-
 .stat {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 18px;
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 13px;
-  box-shadow: var(--shadow);
-  min-width: 0;
+  display:flex;align-items:center;gap:13px;padding:18px;
+  background:#fff;border:1px solid var(--border);
+  border-radius:13px;box-shadow:var(--shadow);min-width:0;
 }
-
 .stat-icon {
-  width: 45px;
-  height: 45px;
-  display: grid;
-  place-items: center;
-  background: var(--light);
-  border-radius: 12px;
-  font-size: 22px;
-  flex-shrink: 0;
+  width:45px;height:45px;display:grid;place-items:center;
+  background:var(--light);border-radius:12px;font-size:22px;flex-shrink:0;
 }
-
 .stat strong {
-  display: block;
-  color: var(--green);
-  font-size: clamp(18px,1.8vw,24px);
-  margin-bottom: 4px;
-  overflow-wrap: anywhere;
+  display:block;color:var(--green);
+  font-size:clamp(18px,1.8vw,24px);margin-bottom:4px;overflow-wrap:anywhere;
 }
-
-.stat span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.4;
-}
-
+.stat span { display:block;color:var(--muted);font-size:11px;line-height:1.4; }
 .grid-two {
-  display: grid;
-  grid-template-columns: minmax(0,1.25fr) minmax(280px,.75fr);
-  gap: 19px;
-  margin-bottom: 20px;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr);
+  gap:19px;margin-bottom:20px;
 }
-
 .panel {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 22px;
-  box-shadow: var(--shadow);
-  min-width: 0;
+  background:#fff;border:1px solid var(--border);
+  border-radius:14px;padding:22px;box-shadow:var(--shadow);min-width:0;
 }
-
 .panel-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 13px;
-  margin-bottom: 20px;
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:13px;margin-bottom:20px;
 }
-
-.panel-head h2 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.panel-head p {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-}
-
+.panel-head h2 { margin:0;font-size:18px; }
+.panel-head p { margin:6px 0 0;color:var(--muted);font-size:12px;line-height:1.5; }
 .panel-icon {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: var(--light);
-  font-size: 21px;
-  flex-shrink: 0;
+  width:40px;height:40px;display:grid;place-items:center;
+  border-radius:11px;background:var(--light);font-size:21px;flex-shrink:0;
 }
-
-.chart-wrap {
-  position: relative;
-  width: 100%;
-  height: 260px;
-}
-
-.chart-wrap canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
+.chart-wrap { position:relative;width:100%;height:260px; }
+.chart-wrap canvas { display:block;width:100%;height:100%; }
 .chart-empty {
-  display: none;
-  position: absolute;
-  inset: 0;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 20px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-  background: linear-gradient(180deg,#fff,#fbfdfb);
+  display:none;position:absolute;inset:0;
+  align-items:center;justify-content:center;text-align:center;
+  padding:20px;color:var(--muted);font-size:13px;line-height:1.5;
+  background:linear-gradient(180deg,#fff,#fbfdfb);
 }
-
-.chart-empty.show {
-  display: flex;
-}
-
-.legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 13px;
-  margin-top: 14px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.legend span {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.legend i {
-  display: inline-block;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--green);
-}
-
+.chart-empty.show { display:flex; }
+.legend { display:flex;flex-wrap:wrap;gap:13px;margin-top:14px;font-size:12px;color:var(--muted); }
+.legend span { display:flex;align-items:center;gap:6px; }
+.legend i { display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green); }
 .donut-area {
-  min-height: 260px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 25px;
-  flex-wrap: wrap;
+  min-height:260px;display:flex;align-items:center;
+  justify-content:center;gap:25px;flex-wrap:wrap;
 }
-
 .donut {
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background: conic-gradient(#dfe8df 0 100%);
-  position: relative;
-  flex-shrink: 0;
+  width:170px;height:170px;border-radius:50%;
+  background:conic-gradient(#dfe8df 0 100%);
+  position:relative;flex-shrink:0;
 }
-
 .donut::after {
-  content: "";
-  position: absolute;
-  inset: 32px;
-  border-radius: 50%;
-  background: #fff;
+  content:"";position:absolute;inset:32px;
+  border-radius:50%;background:#fff;
 }
-
 .donut-center {
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  text-align: center;
+  position:absolute;z-index:1;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;text-align:center;
 }
-
 .donut-center strong {
-  font-size: 21px;
-  color: var(--green);
-  max-width: 125px;
-  overflow-wrap: anywhere;
+  font-size:21px;color:var(--green);
+  max-width:125px;overflow-wrap:anywhere;
 }
-
-.donut-center span {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 4px;
-}
-
-.donut-legend {
-  display: grid;
-  gap: 12px;
-  min-width: 125px;
-}
-
-.donut-legend-row {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
+.donut-center span { font-size:11px;color:var(--muted);margin-top:4px; }
+.donut-legend { display:grid;gap:12px;min-width:125px;max-width:190px; }
+.donut-legend-row { display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted); }
 .donut-legend-row i {
-  width: 10px;
-  height: 10px;
-  flex-shrink: 0;
-  border-radius: 3px;
-  background: var(--green);
-  margin-top: 2px;
+  width:10px;height:10px;flex-shrink:0;border-radius:3px;
+  background:var(--green);margin-top:2px;
 }
-
-.donut-legend-row strong {
-  display: block;
-  color: var(--ink);
-  font-size: 12px;
-  margin-bottom: 3px;
-}
-
-.donut-legend-row span {
-  display: block;
-  font-size: 11px;
-}
-
-.table-wrap {
-  width: 100%;
-  overflow-x: auto;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 600px;
-}
-
+.donut-legend-row strong { display:block;color:var(--ink);font-size:12px;margin-bottom:3px;overflow-wrap:anywhere; }
+.donut-legend-row span { display:block;font-size:11px; }
+.table-wrap { width:100%;overflow-x:auto; }
+table { width:100%;border-collapse:collapse;min-width:600px; }
 th {
-  text-align: left;
-  padding: 13px 12px;
-  background: #f7f9f7;
-  border-bottom: 1px solid var(--border);
-  color: #778179;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: .4px;
+  text-align:left;padding:13px 12px;background:#f7f9f7;
+  border-bottom:1px solid var(--border);color:#778179;
+  font-size:11px;text-transform:uppercase;letter-spacing:.4px;
 }
-
-td {
-  padding: 14px 12px;
-  border-bottom: 1px solid #edf0ed;
-  font-size: 13px;
-}
-
-tbody tr:last-child td {
-  border-bottom: 0;
-}
-
-.money {
-  font-weight: 800;
-  color: var(--dark);
-  white-space: nowrap;
-}
-
+td { padding:14px 12px;border-bottom:1px solid #edf0ed;font-size:13px; }
+tbody tr:last-child td { border-bottom:0; }
+.money { font-weight:800;color:var(--dark);white-space:nowrap; }
 .empty-table {
-  display: none;
-  color: var(--muted);
-  text-align: center;
-  padding: 25px 15px;
-  border: 1px dashed var(--border);
-  border-radius: 10px;
-  margin-top: 12px;
-  font-size: 13px;
+  display:none;color:var(--muted);text-align:center;
+  padding:25px 15px;border:1px dashed var(--border);
+  border-radius:10px;margin-top:12px;font-size:13px;
 }
-
-.footnote {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.5;
-  margin: 14px 0 0;
+.footnote { color:var(--muted);font-size:11px;line-height:1.5;margin:14px 0 0; }
+.status {
+  display:none;margin-bottom:15px;padding:12px 14px;
+  border-radius:9px;font-size:13px;line-height:1.5;
+  background:#fff4e5;color:#805000;
 }
-
-.mobile-nav {
-  display: none;
-}
-
+.status.show { display:block; }
+.mobile-nav { display:none; }
 @media(max-width:1320px) {
-  .app {
-    grid-template-columns: 220px minmax(0,1fr);
-  }
-
-  .stats {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-  }
-
-  .grid-two {
-    grid-template-columns: 1fr;
-  }
+  .app { grid-template-columns:220px minmax(0,1fr); }
+  .stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .grid-two { grid-template-columns:1fr; }
 }
-
 @media(max-width:850px) {
-  .app {
-    display: block;
-  }
-
-  .sidebar {
-    display: none;
-  }
-
-  .content {
-    padding: 23px 18px 90px;
-  }
-
-  .intro {
-    flex-direction: column;
-  }
-
+  .app { display:block; }
+  .sidebar { display:none; }
+  .content { padding:23px 18px 90px; }
+  .intro { flex-direction:column; }
   .mobile-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 30;
-    justify-content: space-around;
-    gap: 5px;
-    padding: 9px 5px;
-    background: rgba(255,255,255,.97);
-    border-top: 1px solid var(--border);
+    display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;
+    justify-content:space-around;gap:5px;padding:9px 5px;
+    background:rgba(255,255,255,.97);border-top:1px solid var(--border);
   }
-
   .mobile-nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    color: var(--muted);
-    font-size: 10px;
+    display:flex;flex-direction:column;align-items:center;
+    gap:4px;color:var(--muted);font-size:10px;
   }
-
-  .mobile-nav a span {
-    font-size: 21px;
-  }
-
-  .mobile-nav a.active {
-    color: var(--green);
-    font-weight: 800;
-  }
+  .mobile-nav a span { font-size:21px; }
+  .mobile-nav a.active { color:var(--green);font-weight:800; }
 }
-
 @media(max-width:580px) {
-  .topbar {
-    padding: 0 14px;
-  }
-
-  .user .meta {
-    display: none;
-  }
-
-  .content {
-    padding: 20px 12px 85px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-  }
-
-  .stat {
-    padding: 12px;
-    gap: 9px;
-  }
-
-  .stat-icon {
-    width: 35px;
-    height: 35px;
-    font-size: 18px;
-  }
-
-  .stat strong {
-    font-size: 18px;
-  }
-
-  .panel {
-    padding: 17px;
-  }
-
-  .chart-wrap {
-    height: 220px;
-  }
-
-  .filters {
-    align-items: flex-start;
-  }
-
-  .filters select {
-    max-width: 100%;
-  }
+  .topbar { padding:0 14px; }
+  .user-top .meta { display:none; }
+  .content { padding:20px 12px 85px; }
+  .stats { grid-template-columns:1fr 1fr;gap:9px; }
+  .stat { padding:12px;gap:9px; }
+  .stat-icon { width:35px;height:35px;font-size:18px; }
+  .stat strong { font-size:18px; }
+  .panel { padding:17px; }
+  .chart-wrap { height:220px; }
+  .filters { align-items:flex-start; }
+  .filters select { max-width:100%; }
 }
 </style>
 </head>
@@ -710,11 +295,10 @@ tbody tr:last-child td {
 
     <nav>
       <p class="nav-label">Menu principal</p>
-
       <div class="nav-list">
         <a class="nav-link" href="principal.html"><span class="nav-icon">🏠</span>Início</a>
         <a class="nav-link" href="tratores.html"><span class="nav-icon">🚜</span>Tratores</a>
-        <a class="nav-link" href="manutencao.html"><span class="nav-icon">🔧</span>Manutenção</a>
+        <a class="nav-link" href="manutenção.html"><span class="nav-icon">🔧</span>Manutenção</a>
         <a class="nav-link" href="abastecimento.html"><span class="nav-icon">⛽</span>Abastecimento</a>
         <a class="nav-link" href="oficina.html"><span class="nav-icon">🛠️</span>Oficina</a>
         <a class="nav-link" href="mapa.html"><span class="nav-icon">📍</span>GPS e mapa</a>
@@ -734,7 +318,6 @@ tbody tr:last-child td {
   </aside>
 
   <div class="main-column">
-
     <header class="topbar">
       <div class="page-heading">
         <small>Gestão e acompanhamento</small>
@@ -742,16 +325,15 @@ tbody tr:last-child td {
       </div>
 
       <a class="user-top" href="perfil.html">
-        <div class="avatar">CD</div>
+        <div class="avatar" id="user-avatar">AT</div>
         <div class="meta">
-          <strong>Carlos</strong>
-          <span>Administrador</span>
+          <strong id="user-name">Carregando...</strong>
+          <span id="user-email">Sua conta AgroTrator</span>
         </div>
       </a>
     </header>
 
     <main class="content">
-
       <section class="intro">
         <div>
           <div class="eyebrow">Análise da operação</div>
@@ -761,7 +343,6 @@ tbody tr:last-child td {
 
         <div class="filters">
           <label for="period">Período:</label>
-
           <select id="period">
             <option value="30">Últimos 30 dias</option>
             <option value="90">Últimos 90 dias</option>
@@ -775,8 +356,9 @@ tbody tr:last-child td {
         </div>
       </section>
 
-      <section class="stats">
+      <div class="status" id="status-message"></div>
 
+      <section class="stats">
         <div class="stat">
           <div class="stat-icon">⛽</div>
           <div>
@@ -784,7 +366,6 @@ tbody tr:last-child td {
             <span>Combustível registrado</span>
           </div>
         </div>
-
         <div class="stat">
           <div class="stat-icon">💰</div>
           <div>
@@ -792,7 +373,6 @@ tbody tr:last-child td {
             <span>Gasto com combustível</span>
           </div>
         </div>
-
         <div class="stat">
           <div class="stat-icon">📈</div>
           <div>
@@ -800,7 +380,6 @@ tbody tr:last-child td {
             <span>Preço médio por litro</span>
           </div>
         </div>
-
         <div class="stat">
           <div class="stat-icon">🧾</div>
           <div>
@@ -808,11 +387,9 @@ tbody tr:last-child td {
             <span>Abastecimentos</span>
           </div>
         </div>
-
       </section>
 
       <section class="grid-two">
-
         <div class="panel">
           <div class="panel-head">
             <div>
@@ -824,10 +401,8 @@ tbody tr:last-child td {
 
           <div class="chart-wrap">
             <canvas id="monthly-chart" aria-label="Gráfico mensal de litros abastecidos"></canvas>
-
             <div class="chart-empty" id="monthly-empty">
               Ainda não há registros de abastecimento neste período.
-              <br>
               Adicione lançamentos na tela Abastecimento para gerar o gráfico.
             </div>
           </div>
@@ -853,15 +428,13 @@ tbody tr:last-child td {
                 <span>total registrado</span>
               </div>
             </div>
-
             <div class="donut-legend" id="donut-legend"></div>
           </div>
 
-          <div class="chart-empty" id="donut-empty" style="position:relative;min-height:30px;display:none">
+          <div class="chart-empty" id="donut-empty" style="position:relative;min-height:30px">
             Sem dados de gastos no período escolhido.
           </div>
         </div>
-
       </section>
 
       <section class="panel">
@@ -893,11 +466,11 @@ tbody tr:last-child td {
         </div>
 
         <p class="footnote">
-          Os relatórios usam os dados armazenados pela tela abastecimento.html neste navegador.
-          Não incluem dados que ainda não foram cadastrados e não enviam informações para um servidor.
+          Os relatórios são calculados com os registros de abastecimento
+          salvos na sua conta AgroTrator. Cada usuário consulta somente
+          os próprios dados.
         </p>
       </section>
-
     </main>
   </div>
 </div>
@@ -910,435 +483,434 @@ tbody tr:last-child td {
   <a href="perfil.html"><span>👤</span>Perfil</a>
 </nav>
 
-<script>
-(function () {
-  const STORAGE_KEY = "agrotrator_abastecimentos";
-  const period = document.getElementById("period");
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-  const money = value =>
-    new Intl.NumberFormat("pt-BR", {
-      style: "currency",
-      currency: "BRL"
-    }).format(value);
+const SUPABASE_URL = "https://oxsoryqudbkgzafhmbry.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uopbSnchvNx9cmm1FIOqcg_p_eLyO1B";
 
-  const number = value =>
-    new Intl.NumberFormat("pt-BR", {
-      maximumFractionDigits: 2
-    }).format(value);
+const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  const green = "#2e7d32";
+const $ = id => document.getElementById(id);
+const period = $("period");
 
-  const colors = [
-    "#2e7d32",
-    "#f57c00",
-    "#6aa56d",
-    "#7b8bce",
-    "#d9a441",
-    "#52a5a1",
-    "#a16cc0",
-    "#df7777"
-  ];
+const colors = [
+  "#2e7d32", "#f57c00", "#6aa56d", "#7b8bce",
+  "#d9a441", "#52a5a1", "#a16cc0", "#df7777"
+];
 
-  function readRecords() {
-    try {
-      const data = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "[]"
-      );
+let currentUser = null;
+let allRecords = [];
 
-      return Array.isArray(data)
-        ? data.filter(r =>
-            r &&
-            r.date &&
-            Number.isFinite(Number(r.liters)) &&
-            Number.isFinite(Number(r.total))
-          )
-        : [];
-    } catch (error) {
-      return [];
-    }
+const money = value => new Intl.NumberFormat("pt-BR", {
+  style:"currency",
+  currency:"BRL"
+}).format(Number(value) || 0);
+
+const number = value => new Intl.NumberFormat("pt-BR", {
+  maximumFractionDigits:2
+}).format(Number(value) || 0);
+
+function showStatus(message) {
+  const element = $("status-message");
+  element.textContent = message;
+  element.classList.add("show");
+}
+
+function hideStatus() {
+  $("status-message").classList.remove("show");
+}
+
+function getName(user) {
+  const metadata = user.user_metadata || {};
+  return metadata.nome || metadata.name ||
+    metadata.full_name || user.email?.split("@")[0] || "Usuário";
+}
+
+function displayUser(user) {
+  const name = getName(user);
+
+  $("user-name").textContent = name;
+  $("user-email").textContent = user.email || "";
+
+  $("user-avatar").textContent = name
+    .trim()
+    .split(/\s+/)
+    .slice(0,2)
+    .map(part => part[0])
+    .join("")
+    .toUpperCase() || "AT";
+}
+
+function getCost(record) {
+  if (record.total !== null && record.total !== undefined) {
+    return Number(record.total) || 0;
+  }
+  return (Number(record.liters) || 0) * (Number(record.price) || 0);
+}
+
+function getDate(record) {
+  return String(record.service_date || "").slice(0,10);
+}
+
+function getRangeRecords() {
+  if (period.value === "all") return allRecords;
+
+  const today = new Date();
+  today.setHours(23,59,59,999);
+
+  const start = new Date();
+  start.setDate(start.getDate() - Number(period.value) + 1);
+  start.setHours(0,0,0,0);
+
+  return allRecords.filter(record => {
+    const dateString = getDate(record);
+    if (!dateString) return false;
+
+    const date = new Date(dateString + "T12:00:00");
+
+    return !Number.isNaN(date.getTime()) &&
+      date >= start && date <= today;
+  });
+}
+
+function updateMetrics(records) {
+  const liters = records.reduce(
+    (sum, record) => sum + (Number(record.liters) || 0), 0
+  );
+
+  const cost = records.reduce(
+    (sum, record) => sum + getCost(record), 0
+  );
+
+  $("metric-liters").textContent = number(liters) + " L";
+  $("metric-cost").textContent = money(cost);
+  $("metric-average").textContent = money(liters ? cost / liters : 0);
+  $("metric-count").textContent = String(records.length);
+  $("donut-total").textContent = money(cost);
+}
+
+function setupCanvas(canvas) {
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const width = Math.max(280, rect.width);
+  const height = Math.max(200, rect.height);
+
+  canvas.width = Math.round(width * dpr);
+  canvas.height = Math.round(height * dpr);
+
+  const ctx = canvas.getContext("2d");
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+
+  return {ctx,width,height};
+}
+
+function monthKey(dateString) {
+  return dateString.slice(0,7);
+}
+
+function monthLabel(key) {
+  const [year,month] = key.split("-").map(Number);
+
+  return new Date(year,month-1,1).toLocaleDateString("pt-BR", {
+    month:"short"
+  }).replace(".","");
+}
+
+function drawMonthly(records) {
+  const canvas = $("monthly-chart");
+  const empty = $("monthly-empty");
+  const {ctx,width,height} = setupCanvas(canvas);
+
+  ctx.clearRect(0,0,width,height);
+
+  if (!records.length) {
+    empty.classList.add("show");
+    return;
   }
 
-  function getRangeRecords() {
-    const records = readRecords();
+  empty.classList.remove("show");
 
-    if (period.value === "all") {
-      return records;
-    }
+  const byMonth = {};
 
-    const today = new Date();
-    today.setHours(23, 59, 59, 999);
+  records.forEach(record => {
+    const date = getDate(record);
+    if (!date) return;
 
-    const start = new Date();
-    start.setDate(start.getDate() - Number(period.value) + 1);
-    start.setHours(0, 0, 0, 0);
-
-    return records.filter(record => {
-      const date = new Date(record.date + "T12:00:00");
-
-      return (
-        !Number.isNaN(date.getTime()) &&
-        date >= start &&
-        date <= today
-      );
-    });
-  }
-
-  function monthKey(value) {
-    const date = new Date(value + "T12:00:00");
-
-    return date.getFullYear() + "-" +
-      String(date.getMonth() + 1).padStart(2, "0");
-  }
-
-  function monthLabel(key) {
-    const [year, month] = key.split("-");
-
-    return new Date(
-      Number(year),
-      Number(month) - 1,
-      1
-    ).toLocaleDateString("pt-BR", {
-      month: "short"
-    }).replace(".", "");
-  }
-
-  function updateMetrics(records) {
-    const liters = records.reduce(
-      (sum, record) => sum + Number(record.liters),
-      0
-    );
-
-    const cost = records.reduce(
-      (sum, record) => sum + Number(record.total),
-      0
-    );
-
-    document.getElementById("metric-liters").textContent =
-      number(liters) + " L";
-
-    document.getElementById("metric-cost").textContent =
-      money(cost);
-
-    document.getElementById("metric-average").textContent =
-      money(liters ? cost / liters : 0);
-
-    document.getElementById("metric-count").textContent =
-      records.length;
-
-    document.getElementById("donut-total").textContent =
-      money(cost);
-  }
-
-  function setupCanvas(canvas) {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
-
-    const width = Math.max(280, rect.width);
-    const height = Math.max(200, rect.height);
-
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-
-    const ctx = canvas.getContext("2d");
-    ctx.scale(dpr, dpr);
-
-    return { ctx, width, height };
-  }
-
-  function drawMonthly(records) {
-    const canvas = document.getElementById("monthly-chart");
-    const empty = document.getElementById("monthly-empty");
-
-    const { ctx, width, height } = setupCanvas(canvas);
-
-    ctx.clearRect(0, 0, width, height);
-
-    if (!records.length) {
-      empty.classList.add("show");
-      return;
-    }
-
-    empty.classList.remove("show");
-
-    const byMonth = {};
-
-    records.forEach(record => {
-      const key = monthKey(record.date);
-
-      byMonth[key] =
-        (byMonth[key] || 0) + Number(record.liters);
-    });
-
-    let keys = Object.keys(byMonth).sort();
-
-    if (period.value !== "all" && keys.length > 6) {
-      keys = keys.slice(-6);
-    }
-
-    if (keys.length === 1) {
-      const [year, month] = keys[0].split("-").map(Number);
-      const date = new Date(year, month - 2, 1);
-
-      keys.unshift(
-        date.getFullYear() + "-" +
-        String(date.getMonth() + 1).padStart(2, "0")
-      );
-    }
-
-    const values = keys.map(key => byMonth[key] || 0);
-    const max = Math.max(...values, 1);
-
-    const left = 48;
-    const right = 14;
-    const top = 15;
-    const bottom = 39;
-
-    const plotW = width - left - right;
-    const plotH = height - top - bottom;
-
-    ctx.font = "11px Arial";
-    ctx.textAlign = "right";
-    ctx.textBaseline = "middle";
-
-    for (let i = 0; i <= 4; i++) {
-      const value = max * i / 4;
-      const y = top + plotH - plotH * i / 4;
-
-      ctx.strokeStyle = "#e8eee8";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(left, y);
-      ctx.lineTo(width - right, y);
-      ctx.stroke();
-
-      ctx.fillStyle = "#7a857c";
-      ctx.fillText(number(value), left - 9, y);
-    }
-
-    const step = plotW / keys.length;
-    const barWidth = Math.min(44, step * .55);
-
-    keys.forEach((key, index) => {
-      const barHeight = values[index] / max * plotH;
-      const x = left + step * index + (step - barWidth) / 2;
-      const y = top + plotH - barHeight;
-
-      ctx.fillStyle = values[index] ? green : "#e6eee6";
-      ctx.beginPath();
-      ctx.rect(x, y, barWidth, Math.max(barHeight, 1));
-      ctx.fill();
-
-      ctx.fillStyle = "#627064";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      ctx.fillText(
-        monthLabel(key),
-        x + barWidth / 2,
-        top + plotH + 12
-      );
-    });
-  }
-
-  function drawDonut(records) {
-    const donut = document.getElementById("donut");
-    const legend = document.getElementById("donut-legend");
-    const empty = document.getElementById("donut-empty");
-    const totals = {};
-
-    records.forEach(record => {
-      const name = record.tractor || "Trator não informado";
-
-      totals[name] =
-        (totals[name] || 0) + Number(record.total);
-    });
-
-    const rows = Object.entries(totals)
-      .sort((a, b) => b[1] - a[1]);
-
-    const total = rows.reduce(
-      (sum, row) => sum + row[1],
-      0
-    );
-
-    if (!total || !rows.length) {
-      donut.style.background =
-        "conic-gradient(#dfe8df 0 100%)";
-
-      legend.textContent = "Sem dados no período";
-      empty.style.display = "block";
-      return;
-    }
-
-    empty.style.display = "none";
-
-    let angle = 0;
-    const segments = [];
-
-    rows.forEach(([name, value], index) => {
-      const end = angle + value / total * 360;
-
-      segments.push(
-        `${colors[index % colors.length]} ${angle}deg ${end}deg`
-      );
-
-      angle = end;
-    });
-
-    donut.style.background =
-      `conic-gradient(${segments.join(",")})`;
-
-    legend.replaceChildren();
-
-    rows.forEach(([name, value], index) => {
-      const row = document.createElement("div");
-      row.className = "donut-legend-row";
-
-      const swatch = document.createElement("i");
-      swatch.style.background = colors[index % colors.length];
-
-      const text = document.createElement("div");
-
-      const strong = document.createElement("strong");
-      strong.textContent = name;
-
-      const detail = document.createElement("span");
-      detail.textContent =
-        money(value) + " · " + number(value / total * 100) + "%";
-
-      text.append(strong, detail);
-      row.append(swatch, text);
-      legend.appendChild(row);
-    });
-  }
-
-  function drawTable(records) {
-    const body = document.getElementById("tractor-table");
-    const empty = document.getElementById("table-empty");
-
-    body.replaceChildren();
-
-    const totals = {};
-
-    records.forEach(record => {
-      const name = record.tractor || "Trator não informado";
-
-      if (!totals[name]) {
-        totals[name] = {
-          count: 0,
-          liters: 0,
-          cost: 0
-        };
-      }
-
-      totals[name].count++;
-      totals[name].liters += Number(record.liters);
-      totals[name].cost += Number(record.total);
-    });
-
-    const rows = Object.entries(totals)
-      .sort((a, b) => b[1].cost - a[1].cost);
-
-    empty.style.display = rows.length ? "none" : "block";
-
-    rows.forEach(([name, data]) => {
-      const tr = document.createElement("tr");
-
-      [
-        name,
-        data.count,
-        number(data.liters) + " L",
-        money(data.cost),
-        money(data.liters ? data.cost / data.liters : 0)
-      ].forEach((value, index) => {
-        const td = document.createElement("td");
-        td.textContent = value;
-
-        if (index === 3) {
-          td.className = "money";
-        }
-
-        tr.appendChild(td);
-      });
-
-      body.appendChild(tr);
-    });
-  }
-
-  function refresh() {
-    const records = getRangeRecords();
-
-    updateMetrics(records);
-    drawMonthly(records);
-    drawDonut(records);
-    drawTable(records);
-  }
-
-  document.getElementById("export-csv")
-    .addEventListener("click", () => {
-      const records = getRangeRecords();
-
-      if (!records.length) {
-        alert("Não há registros no período selecionado para exportar.");
-        return;
-      }
-
-      const rows = [
-        [
-          "Data",
-          "Trator",
-          "Fornecedor",
-          "Litros",
-          "Preço por litro",
-          "Total",
-          "Horímetro",
-          "Observações"
-        ],
-        ...records.map(record => [
-          record.date,
-          record.tractor,
-          record.station || "",
-          record.liters,
-          record.price,
-          record.total,
-          record.hours || "",
-          record.notes || ""
-        ])
-      ];
-
-      const csv = "\uFEFF" + rows.map(row =>
-        row.map(value =>
-          '"' + String(value ?? "").replace(/"/g, '""') + '"'
-        ).join(";")
-      ).join("\r\n");
-
-      const blob = new Blob(
-        [csv],
-        { type: "text/csv;charset=utf-8;" }
-      );
-
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.download = "relatorio-agrotrator.csv";
-
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-
-      URL.revokeObjectURL(url);
-    });
-
-  period.addEventListener("change", refresh);
-
-  window.addEventListener("resize", () => {
-    clearTimeout(window.__reportResize);
-
-    window.__reportResize = setTimeout(refresh, 120);
+    const key = monthKey(date);
+    byMonth[key] = (byMonth[key] || 0) + (Number(record.liters) || 0);
   });
 
+  let keys = Object.keys(byMonth).sort();
+
+  if (period.value !== "all" && keys.length > 6) {
+    keys = keys.slice(-6);
+  }
+
+  if (!keys.length) {
+    empty.classList.add("show");
+    return;
+  }
+
+  const values = keys.map(key => byMonth[key] || 0);
+  const max = Math.max(...values,1);
+
+  const left = 48;
+  const right = 14;
+  const top = 15;
+  const bottom = 39;
+  const plotW = width-left-right;
+  const plotH = height-top-bottom;
+
+  ctx.font = "11px Arial";
+  ctx.textAlign = "right";
+  ctx.textBaseline = "middle";
+
+  for (let i=0;i<=4;i++) {
+    const value = max*i/4;
+    const y = top+plotH-plotH*i/4;
+
+    ctx.strokeStyle = "#e8eee8";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(left,y);
+    ctx.lineTo(width-right,y);
+    ctx.stroke();
+
+    ctx.fillStyle = "#7a857c";
+    ctx.fillText(number(value),left-9,y);
+  }
+
+  const step = plotW/keys.length;
+  const barWidth = Math.min(44,step*.55);
+
+  keys.forEach((key,index) => {
+    const barHeight = values[index]/max*plotH;
+    const x = left+step*index+(step-barWidth)/2;
+    const y = top+plotH-barHeight;
+
+    ctx.fillStyle = "#2e7d32";
+    ctx.beginPath();
+    ctx.roundRect(x,y,barWidth,Math.max(barHeight,2),4);
+    ctx.fill();
+
+    ctx.fillStyle = "#627064";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.fillText(monthLabel(key),x+barWidth/2,top+plotH+12);
+  });
+}
+
+function drawDonut(records) {
+  const donut = $("donut");
+  const legend = $("donut-legend");
+  const empty = $("donut-empty");
+  const totals = {};
+
+  records.forEach(record => {
+    const name = record.tractor || "Trator não informado";
+    totals[name] = (totals[name] || 0) + getCost(record);
+  });
+
+  const rows = Object.entries(totals).sort((a,b) => b[1]-a[1]);
+  const total = rows.reduce((sum,row) => sum+row[1],0);
+
+  legend.replaceChildren();
+
+  if (!total || !rows.length) {
+    donut.style.background = "conic-gradient(#dfe8df 0 100%)";
+    empty.classList.add("show");
+    return;
+  }
+
+  empty.classList.remove("show");
+
+  let angle = 0;
+  const segments = [];
+
+  rows.forEach(([name,value],index) => {
+    const end = angle + value/total*360;
+    segments.push(`${colors[index % colors.length]} ${angle}deg ${end}deg`);
+    angle = end;
+  });
+
+  donut.style.background = `conic-gradient(${segments.join(",")})`;
+
+  rows.forEach(([name,value],index) => {
+    const row = document.createElement("div");
+    row.className = "donut-legend-row";
+
+    const swatch = document.createElement("i");
+    swatch.style.background = colors[index % colors.length];
+
+    const text = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = name;
+
+    const detail = document.createElement("span");
+    detail.textContent = money(value) + " · " +
+      number(value/total*100) + "%";
+
+    text.append(strong,detail);
+    row.append(swatch,text);
+    legend.appendChild(row);
+  });
+}
+
+function drawTable(records) {
+  const body = $("tractor-table");
+  const empty = $("table-empty");
+  body.replaceChildren();
+
+  const totals = {};
+
+  records.forEach(record => {
+    const name = record.tractor || "Trator não informado";
+
+    if (!totals[name]) {
+      totals[name] = {count:0,liters:0,cost:0};
+    }
+
+    totals[name].count++;
+    totals[name].liters += Number(record.liters) || 0;
+    totals[name].cost += getCost(record);
+  });
+
+  const rows = Object.entries(totals).sort(
+    (a,b) => b[1].cost-a[1].cost
+  );
+
+  empty.style.display = rows.length ? "none" : "block";
+
+  rows.forEach(([name,data]) => {
+    const tr = document.createElement("tr");
+
+    const values = [
+      name,
+      data.count,
+      number(data.liters)+" L",
+      money(data.cost),
+      money(data.liters ? data.cost/data.liters : 0)
+    ];
+
+    values.forEach((value,index) => {
+      const td = document.createElement("td");
+      td.textContent = value;
+      if (index===3) td.className = "money";
+      tr.appendChild(td);
+    });
+
+    body.appendChild(tr);
+  });
+}
+
+function refresh() {
+  const records = getRangeRecords();
+  updateMetrics(records);
+  drawMonthly(records);
+  drawDonut(records);
+  drawTable(records);
+}
+
+function exportCsv() {
+  const records = getRangeRecords();
+
+  if (!records.length) {
+    window.alert("Não há registros no período selecionado para exportar.");
+    return;
+  }
+
+  const rows = [[
+    "Data","Trator","Fornecedor","Litros",
+    "Preço por litro","Total","Horímetro","Observações"
+  ]];
+
+  records.forEach(record => {
+    rows.push([
+      getDate(record),
+      record.tractor || "",
+      record.station || "",
+      record.liters || 0,
+      record.price || 0,
+      getCost(record),
+      record.hours || "",
+      record.notes || ""
+    ]);
+  });
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g,'""') + '"'
+    ).join(";")
+  ).join("\r\n");
+
+  const blob = new Blob([csv], {
+    type:"text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "relatorio-agrotrator.csv";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+async function loadRecords() {
+  showStatus("Carregando seus abastecimentos...");
+
+  const {data,error} = await supabase
+    .from("abastecimentos")
+    .select("*")
+    .eq("user_id",currentUser.id)
+    .order("service_date",{ascending:true});
+
+  if (error) {
+    console.error("Erro ao carregar relatórios:",error);
+    showStatus(
+      "Não foi possível carregar os abastecimentos. Confira a conexão, " +
+      "os campos da tabela abastecimentos e as políticas de acesso no Supabase."
+    );
+    allRecords = [];
+    refresh();
+    return;
+  }
+
+  allRecords = Array.isArray(data) ? data : [];
+  hideStatus();
   refresh();
-})();
+}
+
+async function start() {
+  const {data,error} = await supabase.auth.getUser();
+
+  if (error || !data.user) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  currentUser = data.user;
+  displayUser(currentUser);
+
+  await loadRecords();
+}
+
+period.addEventListener("change",refresh);
+$("export-csv").addEventListener("click",exportCsv);
+
+let resizeTimeout;
+
+window.addEventListener("resize",() => {
+  clearTimeout(resizeTimeout);
+  resizeTimeout = setTimeout(refresh,150);
+});
+
+start();
 </script>
 
 </body>

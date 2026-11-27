@@ -1,639 +1,141 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AgroTrator - Perfil</title>
+<title>AgroTrator - Meu Perfil</title>
 
 <style>
 :root {
-  --green: #2e7d32;
-  --dark: #1d5e2a;
-  --light: #e8f4e9;
-  --orange: #f57c00;
-  --page: #f4f6f4;
-  --ink: #202a23;
-  --muted: #6d776f;
-  --border: #e2e9e2;
-  --shadow: 0 4px 16px rgba(25,53,31,.07);
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--page);
-  color: var(--ink);
-}
-
-a { color: inherit; text-decoration: none; }
-button, input, select, textarea { font: inherit; }
-button { cursor: pointer; }
-
-.app {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 250px minmax(0,1fr);
-}
-
-/* MENU LATERAL */
-.sidebar {
-  background: #fff;
-  border-right: 1px solid var(--border);
-  min-height: 100vh;
-  padding: 27px 18px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 30px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 0 9px;
-  font-size: 23px;
-  font-weight: 800;
-  color: var(--dark);
-  white-space: nowrap;
-}
-
-.brand-mark {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--light);
-  font-size: 24px;
-}
-
-.brand-name span { color: var(--orange); }
-
-.nav-label {
-  padding: 0 12px;
-  margin: 0 0 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #98a19a;
-  font-size: 11px;
-  font-weight: 800;
-}
-
-.nav-list { display: grid; gap: 7px; }
-
-.nav-link {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  min-height: 47px;
-  padding: 0 13px;
-  color: #566158;
-  border-radius: 10px;
-  font-size: 14px;
-}
-
-.nav-link:hover {
-  background: #f2f7f2;
-  color: var(--dark);
-}
-
-.nav-link.active {
-  color: var(--dark);
-  background: var(--light);
-  font-weight: 700;
-}
-
-.nav-icon {
-  width: 25px;
-  text-align: center;
-  font-size: 20px;
-}
-
-.sidebar-bottom { margin-top: auto; }
-
-.help-card {
-  padding: 17px;
-  border-radius: 13px;
-  background: #f1f7f1;
-  border: 1px solid #e0ecdf;
-}
-
-.help-card strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 7px;
-}
-
-.help-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
-  margin: 0 0 13px;
-}
-
-.help-card a {
-  color: var(--green);
-  font-size: 12px;
-  font-weight: 800;
-}
-
-/* CABEÇALHO */
-.main-column { min-width: 0; }
-
-.topbar {
-  min-height: 82px;
-  padding: 0 clamp(22px,3vw,48px);
-  background: #fff;
-  border-bottom: 1px solid var(--border);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-}
-
-.page-heading small {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 5px;
-}
-
-.page-heading strong { font-size: 18px; }
-
-.user-top {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.avatar {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  color: var(--dark);
-  background: #e4f1e5;
-  font-weight: 800;
-  font-size: 13px;
-  overflow: hidden;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.user-top strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 4px;
-}
-
-.user-top span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-/* CONTEÚDO */
-.content {
-  width: 100%;
-  max-width: 1650px;
-  margin: 0 auto;
-  padding: 30px clamp(22px,3vw,48px) 50px;
-}
-
-.intro { margin-bottom: 24px; }
-
-.eyebrow {
-  color: var(--green);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-weight: 800;
-  margin-bottom: 9px;
-}
-
-.intro h1 {
-  font-size: clamp(28px,2.5vw,36px);
-  margin: 0 0 9px;
-}
-
-.intro p {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.save-state {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 10px;
-}
-
-/* CARTÃO DO PERFIL */
-.profile-banner {
-  display: flex;
-  align-items: center;
-  gap: 21px;
-  padding: 23px 27px;
-  background: linear-gradient(110deg,#1e672d,#398747);
-  border-radius: 16px;
-  color: #fff;
-  margin-bottom: 24px;
-}
-
-.photo-wrap {
-  width: 88px;
-  height: 88px;
-  border: 3px solid rgba(255,255,255,.65);
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: #e7f4e8;
-  color: var(--dark);
-  font-size: 26px;
-  font-weight: 800;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-
-.photo-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.banner-info { flex: 1; min-width: 0; }
-
-.banner-info h2 {
-  font-size: 23px;
-  margin: 0 0 6px;
-  overflow-wrap: anywhere;
-}
-
-.banner-info p {
-  font-size: 13px;
-  color: rgba(255,255,255,.85);
-  margin: 0 0 10px;
-  overflow-wrap: anywhere;
-}
-
-.badge {
-  display: inline-block;
-  border: 1px solid rgba(255,255,255,.3);
-  background: rgba(255,255,255,.14);
-  padding: 6px 10px;
-  border-radius: 30px;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.banner-actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-}
-
-/* BOTÕES */
-.button {
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 16px;
-  font-size: 13px;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.btn-white { background: #fff; color: var(--dark); }
-.btn-white:hover { background: #f0f7f0; }
-.btn-green { background: var(--green); color: #fff; }
-.btn-green:hover { background: var(--dark); }
-.btn-light { background: var(--light); color: var(--dark); border: 1px solid #cfe2d1; }
-.btn-light:hover { background: #dceede; }
-.btn-danger { background: #fff8f7; color: #b42318; border: 1px solid #f0d9d6; }
-
-/* ABAS */
-.tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  margin-bottom: 18px;
-  padding-bottom: 2px;
-}
-
-.tab {
-  padding: 11px 15px;
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  background: #fff;
-  color: #657067;
-  font-weight: 700;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.tab.active {
-  background: var(--light);
-  border-color: #cde2cf;
-  color: var(--dark);
-}
-
-/* PAINÉIS */
-.profile-layout {
-  display: grid;
-  grid-template-columns: minmax(0,1.35fr) minmax(300px,.65fr);
-  gap: 22px;
-  align-items: start;
-}
-
-.panel {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 25px;
-  box-shadow: var(--shadow);
-  min-width: 0;
-  margin-bottom: 20px;
-  scroll-margin-top: 20px;
-}
-
-.panel-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 22px;
-}
-
-.panel-header h2 {
-  font-size: 18px;
-  margin: 0;
-}
-
-.panel-header p {
-  font-size: 12px;
-  color: var(--muted);
-  margin: 6px 0 0;
-  line-height: 1.5;
-}
-
-.panel-icon {
-  width: 39px;
-  height: 39px;
-  display: grid;
-  place-items: center;
-  border-radius: 11px;
-  background: var(--light);
-  font-size: 20px;
-  flex-shrink: 0;
-}
-
-/* FORMULÁRIOS */
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 17px 19px;
-}
-
-.field { min-width: 0; }
-.field.full { grid-column: 1/-1; }
-
-.field label {
-  display: block;
-  font-size: 12px;
-  font-weight: 800;
-  color: #3b463d;
-  margin-bottom: 8px;
-}
-
-.optional {
-  font-weight: 400;
-  color: #98a19a;
-}
-
-.field input,
-.field select,
-.field textarea {
-  width: 100%;
-  min-height: 44px;
-  border: 1px solid #d5ded6;
-  border-radius: 8px;
-  background: #fbfcfb;
-  padding: 11px 12px;
-  outline: none;
-  color: var(--ink);
-  font-size: 13px;
-}
-
-.field textarea {
-  min-height: 88px;
-  resize: vertical;
-}
-
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  border-color: var(--green);
-  box-shadow: 0 0 0 3px #2e7d3218;
-}
-
-/* MENSAGENS */
-.form-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin: 2px 0 22px;
-}
-
-.notice {
-  display: none;
-  margin-top: 15px;
-  padding: 12px 13px;
-  border-radius: 8px;
-  background: var(--light);
-  color: var(--dark);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.notice.show { display: block; }
-
-/* CONFIGURAÇÕES */
-.preference-row {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 16px 0;
-  border-bottom: 1px solid #edf0ed;
-}
-
-.preference-row:last-child { border-bottom: 0; }
-
-.setting-icon {
-  width: 43px;
-  height: 43px;
-  flex-shrink: 0;
-  border-radius: 12px;
-  background: var(--light);
-  display: grid;
-  place-items: center;
-  font-size: 21px;
-}
-
-.setting-copy { flex: 1; min-width: 0; }
-
-.setting-copy strong {
-  display: block;
-  font-size: 13px;
-  margin-bottom: 5px;
-}
-
-.setting-copy span {
-  display: block;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.45;
-}
-
-.switch {
-  position: relative;
-  width: 43px;
-  height: 24px;
-  flex-shrink: 0;
-}
-
-.switch input {
-  opacity: 0;
-  width: 0;
-  height: 0;
-}
-
-.slider {
-  position: absolute;
-  inset: 0;
-  cursor: pointer;
-  border-radius: 30px;
-  background: #c8d1ca;
-  transition: .2s;
-}
-
-.slider:before {
-  content: "";
-  position: absolute;
-  width: 18px;
-  height: 18px;
-  left: 3px;
-  top: 3px;
-  border-radius: 50%;
-  background: white;
-  transition: .2s;
-}
-
-.switch input:checked + .slider { background: var(--green); }
-.switch input:checked + .slider:before { transform: translateX(19px); }
-
-.info-note {
-  display: flex;
-  gap: 11px;
-  padding: 14px;
-  background: #f5f8f5;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  color: #657067;
-  font-size: 12px;
-  line-height: 1.5;
-  margin-top: 17px;
-}
-
-.info-note strong {
-  color: #39463c;
-  display: block;
-  margin-bottom: 3px;
-}
-
-.quick-link {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 0;
-  border-bottom: 1px solid #edf0ed;
-}
-
-.quick-link:last-child { border-bottom: 0; }
-.quick-link strong { font-size: 13px; }
-.quick-link span { margin-left: auto; font-size: 22px; color: #97a198; }
-
-.mobile-nav { display: none; }
-
-/* RESPONSIVIDADE */
-@media(max-width:1250px) {
-  .app { grid-template-columns: 220px minmax(0,1fr); }
-  .profile-layout { grid-template-columns: 1fr; }
-}
-
-@media(max-width:850px) {
-  .app { display: block; }
-  .sidebar { display: none; }
-  .content { padding: 24px 18px 90px; }
-  .profile-banner { flex-wrap: wrap; }
-  .banner-actions { width: 100%; }
-  .banner-actions .button { flex: 1; }
-
-  .mobile-nav {
-    display: flex;
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 20;
-    justify-content: space-around;
-    padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
-    background: rgba(255,255,255,.97);
-    border-top: 1px solid var(--border);
-  }
-
-  .mobile-nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    color: var(--muted);
-    font-size: 10px;
-  }
-
-  .mobile-nav a span { font-size: 21px; }
-  .mobile-nav a.active { color: var(--green); font-weight: 800; }
-}
-
-@media(max-width:600px) {
-  .topbar { padding: 0 15px; }
-  .user-meta { display: none; }
-  .content { padding: 20px 13px 90px; }
-  .profile-banner { padding: 18px; gap: 14px; }
-  .photo-wrap { width: 68px; height: 68px; font-size: 21px; }
-  .banner-info h2 { font-size: 19px; }
-  .banner-actions .button { padding: 11px 9px; font-size: 12px; }
-  .form-grid { grid-template-columns: 1fr; }
-  .field.full { grid-column: auto; }
-  .panel { padding: 19px; }
-  .form-actions .button { flex: 1; }
+  --green:#2e7d32;
+  --dark:#1d5e2a;
+  --light:#e8f4e9;
+  --orange:#f57c00;
+  --page:#f4f6f4;
+  --ink:#202a23;
+  --muted:#6d776f;
+  --border:#e2e9e2;
+  --shadow:0 4px 16px rgba(25,53,31,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--page);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{background:#fff;border-right:1px solid var(--border);min-height:100vh;padding:27px 18px 22px;display:flex;flex-direction:column;gap:30px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 9px;font-size:23px;font-weight:800;color:var(--dark)}
+.brand-mark{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:var(--light);font-size:24px}
+.brand-name span{color:var(--orange)}
+.nav-label{padding:0 12px;margin:0 0 10px;text-transform:uppercase;letter-spacing:1px;color:#98a19a;font-size:11px;font-weight:800}
+.nav-list{display:grid;gap:7px}
+.nav-link{display:flex;align-items:center;gap:13px;min-height:47px;padding:0 13px;color:#566158;border-radius:10px;font-size:14px}
+.nav-link:hover,.nav-link.active{background:var(--light);color:var(--dark)}
+.nav-link.active{font-weight:700}
+.nav-icon{width:25px;text-align:center;font-size:20px}
+.sidebar-bottom{margin-top:auto}
+.help-card{padding:17px;border-radius:13px;background:#f1f7f1;border:1px solid #e0ecdf}
+.help-card strong{display:block;font-size:14px;margin-bottom:7px}
+.help-card p{color:var(--muted);font-size:12px;line-height:1.5;margin:0 0 13px}
+.help-card a{color:var(--green);font-size:12px;font-weight:800}
+.main-column{min-width:0}
+.topbar{min-height:82px;padding:0 clamp(22px,3vw,48px);background:#fff;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:18px}
+.page-heading small{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.page-heading strong{font-size:18px}
+.user-top{display:flex;align-items:center;gap:11px}
+.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;color:var(--dark);background:#e4f1e5;font-weight:800;font-size:13px;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.user-top strong{display:block;font-size:13px;margin-bottom:4px}
+.user-top span{display:block;color:var(--muted);font-size:11px}
+.content{width:100%;max-width:1650px;margin:0 auto;padding:30px clamp(22px,3vw,48px) 50px}
+.intro{margin-bottom:24px}
+.eyebrow{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:800;margin-bottom:9px}
+.intro h1{font-size:clamp(28px,2.5vw,36px);margin:0 0 9px}
+.intro p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.save-state{display:block;color:var(--muted);font-size:12px;margin-top:10px}
+.profile-banner{display:flex;align-items:center;gap:21px;padding:23px 27px;background:linear-gradient(110deg,#1e672d,#398747);border-radius:16px;color:#fff;margin-bottom:24px}
+.photo-wrap{width:88px;height:88px;border:3px solid rgba(255,255,255,.65);border-radius:50%;display:grid;place-items:center;background:#e7f4e8;color:var(--dark);font-size:26px;font-weight:800;flex-shrink:0;overflow:hidden}
+.photo-wrap img{width:100%;height:100%;object-fit:cover}
+.banner-info{flex:1;min-width:0}
+.banner-info h2{font-size:23px;margin:0 0 6px;overflow-wrap:anywhere}
+.banner-info p{font-size:13px;color:rgba(255,255,255,.85);margin:0 0 10px;overflow-wrap:anywhere}
+.badge{display:inline-block;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.14);padding:6px 10px;border-radius:30px;font-size:11px;font-weight:700}
+.banner-actions{display:flex;gap:9px;flex-wrap:wrap}
+.button{border:0;border-radius:8px;padding:12px 16px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn-white{background:#fff;color:var(--dark)}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:var(--dark)}
+.btn-light{background:var(--light);color:var(--dark);border:1px solid #cfe2d1}
+.btn-danger{background:#fff8f7;color:#b42318;border:1px solid #f0d9d6}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:18px;padding-bottom:2px}
+.tab{padding:11px 15px;border:1px solid var(--border);border-radius:9px;background:#fff;color:#657067;font-weight:700;font-size:13px;white-space:nowrap}
+.tab.active{background:var(--light);border-color:#cde2cf;color:var(--dark)}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(300px,.65fr);gap:22px;align-items:start}
+.panel{background:#fff;border:1px solid var(--border);border-radius:14px;padding:25px;box-shadow:var(--shadow);min-width:0;margin-bottom:20px;scroll-margin-top:20px}
+.panel-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:22px}
+.panel-header h2{font-size:18px;margin:0}
+.panel-header p{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.5}
+.panel-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:11px;background:var(--light);font-size:20px;flex-shrink:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 19px}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:800;color:#3b463d;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;min-height:44px;border:1px solid #d5ded6;border-radius:8px;background:#fbfcfb;padding:11px 12px;outline:none;color:var(--ink);font-size:13px}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px #2e7d3218}
+.field input[readonly]{background:#f0f3f0;color:#667067;cursor:not-allowed}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 22px}
+.notice{display:none;margin-top:15px;padding:12px 13px;border-radius:8px;background:var(--light);color:var(--dark);font-size:13px;line-height:1.5}
+.notice.show{display:block}
+.preference-row{display:flex;align-items:center;gap:13px;padding:16px 0;border-bottom:1px solid #edf0ed}
+.preference-row:last-child{border-bottom:0}
+.setting-icon{width:43px;height:43px;flex-shrink:0;border-radius:12px;background:var(--light);display:grid;place-items:center;font-size:21px}
+.setting-copy{flex:1;min-width:0}
+.setting-copy strong{display:block;font-size:13px;margin-bottom:5px}
+.setting-copy span{display:block;color:var(--muted);font-size:11px;line-height:1.45}
+.switch{position:relative;width:43px;height:24px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.slider{position:absolute;inset:0;cursor:pointer;border-radius:30px;background:#c8d1ca;transition:.2s}
+.slider:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;border-radius:50%;background:white;transition:.2s}
+.switch input:checked+.slider{background:var(--green)}
+.switch input:checked+.slider:before{transform:translateX(19px)}
+.info-note{display:flex;gap:11px;padding:14px;background:#f5f8f5;border:1px solid var(--border);border-radius:10px;color:#657067;font-size:12px;line-height:1.5;margin-top:17px}
+.info-note strong{color:#39463c;display:block;margin-bottom:3px}
+.quick-link{display:flex;align-items:center;gap:12px;padding:15px 0;border-bottom:1px solid #edf0ed}
+.quick-link:last-child{border-bottom:0}
+.quick-link strong{font-size:13px}
+.quick-link>span{margin-left:auto;font-size:22px;color:#97a198}
+.mobile-nav{display:none}
+@media(max-width:1250px){.app{grid-template-columns:220px minmax(0,1fr)}.profile-layout{grid-template-columns:1fr}}
+@media(max-width:850px){
+  .app{display:block}.sidebar{display:none}
+  .content{padding:24px 18px 90px}
+  .profile-banner{flex-wrap:wrap}
+  .banner-actions{width:100%}
+  .banner-actions .button{flex:1}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--border)}
+  .mobile-nav a{display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:10px}
+  .mobile-nav a span{font-size:21px}
+  .mobile-nav a.active{color:var(--green);font-weight:800}
+}
+@media(max-width:600px){
+  .topbar{padding:0 15px}.user-meta{display:none}
+  .content{padding:20px 13px 90px}
+  .profile-banner{padding:18px;gap:14px}
+  .photo-wrap{width:68px;height:68px;font-size:21px}
+  .banner-info h2{font-size:19px}
+  .banner-actions .button{padding:11px 9px;font-size:12px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .panel{padding:19px}
+  .form-actions .button{flex:1}
 }
 </style>
 </head>
 
 <body>
 <div class="app">
-
   <aside class="sidebar">
     <a class="brand" href="principal.html">
       <span class="brand-mark">🌱</span>
@@ -645,11 +147,13 @@ button { cursor: pointer; }
       <div class="nav-list">
         <a class="nav-link" href="principal.html"><span class="nav-icon">🏠</span>Início</a>
         <a class="nav-link" href="tratores.html"><span class="nav-icon">🚜</span>Tratores</a>
-        <a class="nav-link" href="manutencao.html"><span class="nav-icon">🔧</span>Manutenção</a>
+        <a class="nav-link" href="manutenção.html"><span class="nav-icon">🔧</span>Manutenção</a>
         <a class="nav-link" href="abastecimento.html"><span class="nav-icon">⛽</span>Abastecimento</a>
         <a class="nav-link" href="oficina.html"><span class="nav-icon">🛠️</span>Oficina</a>
         <a class="nav-link" href="mapa.html"><span class="nav-icon">📍</span>GPS e mapa</a>
         <a class="nav-link active" href="perfil.html"><span class="nav-icon">👤</span>Meu perfil</a>
+        <a class="nav-link" href="historico.html"><span class="nav-icon">📋</span>Histórico</a>
+        <a class="nav-link" href="relatorios.html"><span class="nav-icon">📊</span>Relatórios</a>
       </div>
     </nav>
 
@@ -668,12 +172,11 @@ button { cursor: pointer; }
         <small>Conta e preferências</small>
         <strong>Meu perfil</strong>
       </div>
-
       <a class="user-top" href="perfil.html">
         <div class="avatar" id="top-avatar">US</div>
         <div class="user-meta">
-          <strong id="top-name">Seu nome</strong>
-          <span>Perfil AgroTrator</span>
+          <strong id="top-name">Carregando...</strong>
+          <span id="top-email">Perfil AgroTrator</span>
         </div>
       </a>
     </header>
@@ -683,18 +186,16 @@ button { cursor: pointer; }
         <div class="eyebrow">Sua conta</div>
         <h1>Meu perfil</h1>
         <p>Preencha seus dados pessoais, endereço e informações da propriedade rural.</p>
-        <span class="save-state" id="save-state">Preencha os campos e clique em Salvar todas as informações.</span>
+        <span class="save-state" id="save-state">Carregando seus dados...</span>
       </section>
 
       <section class="profile-banner">
         <div class="photo-wrap" id="photo-wrap"><span id="initials">US</span></div>
-
         <div class="banner-info">
-          <h2 id="banner-name">Seu nome completo</h2>
-          <p id="banner-email">Seu e-mail</p>
+          <h2 id="banner-name">Carregando...</h2>
+          <p id="banner-email">Carregando e-mail...</p>
           <span class="badge">● Perfil AgroTrator</span>
         </div>
-
         <div class="banner-actions">
           <label class="button btn-white" for="profile-photo">📷 Escolher foto</label>
           <input id="profile-photo" type="file" accept="image/*" hidden>
@@ -711,39 +212,32 @@ button { cursor: pointer; }
       <form id="profile-form">
         <div class="profile-layout">
           <div class="main-forms">
-
             <section class="panel profile-section" id="personal-panel">
               <div class="panel-header">
                 <div><h2>Informações pessoais</h2><p>Dados para identificar e entrar em contato com você.</p></div>
                 <div class="panel-icon">👤</div>
               </div>
-
               <div class="form-grid">
                 <div class="field">
                   <label for="full-name">Nome completo *</label>
                   <input id="full-name" name="fullName" autocomplete="name" placeholder="Digite seu nome completo" required>
                 </div>
-
                 <div class="field">
                   <label for="display-name">Como deseja ser chamado?</label>
                   <input id="display-name" name="displayName" placeholder="Nome de exibição">
                 </div>
-
                 <div class="field">
-                  <label for="email">E-mail *</label>
-                  <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" required>
+                  <label for="email">E-mail da conta</label>
+                  <input id="email" name="email" type="email" readonly>
                 </div>
-
                 <div class="field">
                   <label for="phone">Telefone / WhatsApp</label>
-                  <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000">
+                  <input id="phone" name="phone" type="tel" placeholder="(00) 00000-0000">
                 </div>
-
                 <div class="field">
                   <label for="birth-date">Data de nascimento</label>
                   <input id="birth-date" name="birthDate" type="date">
                 </div>
-
                 <div class="field">
                   <label for="occupation">Profissão / função</label>
                   <select id="occupation" name="occupation">
@@ -756,7 +250,6 @@ button { cursor: pointer; }
                     <option>Outro</option>
                   </select>
                 </div>
-
                 <div class="field full">
                   <label for="about">Sobre você (opcional)</label>
                   <textarea id="about" name="about" placeholder="Informações que queira registrar sobre você"></textarea>
@@ -769,59 +262,47 @@ button { cursor: pointer; }
                 <div><h2>Endereço e localização</h2><p>Endereço de contato e localização geral.</p></div>
                 <div class="panel-icon">📍</div>
               </div>
-
               <div class="form-grid">
                 <div class="field">
                   <label for="cep">CEP</label>
-                  <input id="cep" name="cep" autocomplete="postal-code" placeholder="00000-000">
+                  <input id="cep" name="cep" placeholder="00000-000">
                 </div>
-
                 <div class="field">
                   <label for="country">País</label>
                   <select id="country" name="country">
-                    <option>Brasil</option>
-                    <option>Portugal</option>
-                    <option>Outro</option>
+                    <option>Brasil</option><option>Portugal</option><option>Outro</option>
                   </select>
                 </div>
-
                 <div class="field full">
                   <label for="street">Rua / Avenida / Estrada</label>
-                  <input id="street" name="street" autocomplete="street-address" placeholder="Nome da rua ou estrada">
+                  <input id="street" name="street" placeholder="Nome da rua ou estrada">
                 </div>
-
                 <div class="field">
                   <label for="number">Número</label>
                   <input id="number" name="number" placeholder="Número">
                 </div>
-
                 <div class="field">
                   <label for="complement">Complemento</label>
                   <input id="complement" name="complement" placeholder="Casa, lote, referência">
                 </div>
-
                 <div class="field">
                   <label for="neighborhood">Bairro / Localidade</label>
                   <input id="neighborhood" name="neighborhood" placeholder="Bairro ou comunidade">
                 </div>
-
                 <div class="field">
                   <label for="city">Cidade</label>
-                  <input id="city" name="city" autocomplete="address-level2" placeholder="Sua cidade">
+                  <input id="city" name="city" placeholder="Sua cidade">
                 </div>
-
                 <div class="field">
                   <label for="state">Estado</label>
                   <select id="state" name="state">
                     <option value="">Selecione</option>
-                    <option>AC</option><option>AL</option><option>AP</option>
-                    <option>AM</option><option>BA</option><option>CE</option>
-                    <option>DF</option><option>ES</option><option>GO</option>
-                    <option>MA</option><option>MT</option><option>MS</option>
-                    <option>MG</option><option>PA</option><option>PB</option>
-                    <option>PR</option><option>PE</option><option>PI</option>
-                    <option>RJ</option><option>RN</option><option>RS</option>
-                    <option>RO</option><option>RR</option><option>SC</option>
+                    <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                    <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                    <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                    <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                    <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                    <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
                     <option>SP</option><option>SE</option><option>TO</option>
                   </select>
                 </div>
@@ -833,56 +314,40 @@ button { cursor: pointer; }
                 <div><h2>Propriedade rural e operação</h2><p>Informações da fazenda ou da atividade agrícola.</p></div>
                 <div class="panel-icon">🌾</div>
               </div>
-
               <div class="form-grid">
                 <div class="field">
                   <label for="farm-name">Nome da fazenda / propriedade</label>
                   <input id="farm-name" name="farmName" placeholder="Nome da propriedade">
                 </div>
-
                 <div class="field">
                   <label for="farm-city">Município da propriedade</label>
                   <input id="farm-city" name="farmCity" placeholder="Cidade onde fica a fazenda">
                 </div>
-
                 <div class="field">
                   <label for="farm-area">Área aproximada (hectares)</label>
                   <input id="farm-area" name="farmArea" type="number" min="0" step="0.01" placeholder="Ex.: 120">
                 </div>
-
                 <div class="field">
                   <label for="main-crop">Principal atividade</label>
                   <select id="main-crop" name="mainCrop">
                     <option value="">Selecione</option>
-                    <option>Grãos</option>
-                    <option>Milho</option>
-                    <option>Soja</option>
-                    <option>Arroz</option>
-                    <option>Fruticultura</option>
-                    <option>Pecuária</option>
-                    <option>Hortaliças</option>
-                    <option>Serviços agrícolas</option>
-                    <option>Outra</option>
+                    <option>Grãos</option><option>Milho</option><option>Soja</option>
+                    <option>Arroz</option><option>Fruticultura</option><option>Pecuária</option>
+                    <option>Hortaliças</option><option>Serviços agrícolas</option><option>Outra</option>
                   </select>
                 </div>
-
                 <div class="field">
                   <label for="fleet-size">Quantidade de tratores</label>
                   <input id="fleet-size" name="fleetSize" type="number" min="0" step="1" placeholder="Ex.: 4">
                 </div>
-
                 <div class="field">
                   <label for="preferred-brand">Marca mais utilizada</label>
                   <select id="preferred-brand" name="preferredBrand">
                     <option value="">Selecione</option>
-                    <option>Valtra</option>
-                    <option>New Holland</option>
-                    <option>John Deere</option>
-                    <option>Massey Ferguson</option>
-                    <option>Outra</option>
+                    <option>Valtra</option><option>New Holland</option>
+                    <option>John Deere</option><option>Massey Ferguson</option><option>Outra</option>
                   </select>
                 </div>
-
                 <div class="field full">
                   <label for="farm-notes">Observações da operação</label>
                   <textarea id="farm-notes" name="farmNotes" placeholder="Informações sobre a propriedade ou frota"></textarea>
@@ -897,39 +362,34 @@ button { cursor: pointer; }
                 <div><h2>Preferências</h2><p>Ative ou desative as opções abaixo.</p></div>
                 <div class="panel-icon">⚙️</div>
               </div>
-
               <div class="preference-row">
                 <div class="setting-icon">🔔</div>
                 <div class="setting-copy"><strong>Notificações</strong><span>Receber avisos do aplicativo</span></div>
                 <label class="switch"><input type="checkbox" id="notifications" checked><span class="slider"></span></label>
               </div>
-
               <div class="preference-row">
                 <div class="setting-icon">🔧</div>
                 <div class="setting-copy"><strong>Alertas de manutenção</strong><span>Lembretes de revisões e serviços</span></div>
                 <label class="switch"><input type="checkbox" id="maintenance-alerts" checked><span class="slider"></span></label>
               </div>
-
               <div class="preference-row">
                 <div class="setting-icon">📧</div>
                 <div class="setting-copy"><strong>Contato por e-mail</strong><span>Receber informações por e-mail</span></div>
                 <label class="switch"><input type="checkbox" id="email-updates"><span class="slider"></span></label>
               </div>
-
               <div class="info-note">
                 <span>🔒</span>
-                <div><strong>Privacidade</strong>Os dados ficam salvos neste navegador e não são enviados a um servidor.</div>
+                <div><strong>Privacidade</strong>Seus dados de perfil são salvos na sua conta AgroTrator. A foto fica neste dispositivo.</div>
               </div>
-
               <button class="button btn-danger" id="clear-profile" type="button" style="width:100%;margin-top:18px">
-                Apagar dados salvos
+                Apagar dados do perfil
               </button>
             </section>
 
             <section class="panel">
               <div class="panel-header"><div><h2>Acesso rápido</h2><p>Outras áreas do AgroTrator.</p></div></div>
               <a class="quick-link" href="tratores.html"><div class="setting-icon">🚜</div><strong>Minha frota</strong><span>›</span></a>
-              <a class="quick-link" href="manutencao.html"><div class="setting-icon">🔧</div><strong>Manutenção</strong><span>›</span></a>
+              <a class="quick-link" href="manutenção.html"><div class="setting-icon">🔧</div><strong>Manutenção</strong><span>›</span></a>
               <a class="quick-link" href="oficina.html"><div class="setting-icon">🛠️</div><strong>Oficinas</strong><span>›</span></a>
               <a class="quick-link" href="mapa.html"><div class="setting-icon">📍</div><strong>GPS e mapa</strong><span>›</span></a>
             </section>
@@ -940,7 +400,6 @@ button { cursor: pointer; }
           <button class="button btn-green" type="submit">💾 Salvar todas as informações</button>
           <button class="button btn-light" id="undo-button" type="button">↶ Desfazer alterações</button>
         </div>
-
         <div class="notice" id="notice" role="status"></div>
       </form>
     </main>
@@ -955,275 +414,329 @@ button { cursor: pointer; }
   <a class="active" href="perfil.html"><span>👤</span>Perfil</a>
 </nav>
 
-<script>
-(function() {
-  const form = document.getElementById("profile-form");
-  const key = "agrotrator_full_profile";
+<script type="module">
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-  const fields = [
-    ...form.querySelectorAll(
-      'input:not([type="checkbox"]):not([type="file"]), select, textarea'
-    )
-  ];
+const SUPABASE_URL = "https://oxsoryqudbkgzafhmbry.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_uopbSnchvNx9cmm1FIOqcg_p_eLyO1B";
 
-  const toggles = [
-    ...form.querySelectorAll('input[type="checkbox"]')
-  ];
+const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-  const notice = document.getElementById("notice");
-  const saveState = document.getElementById("save-state");
-  const photoInput = document.getElementById("profile-photo");
+const form = document.getElementById("profile-form");
+const notice = document.getElementById("notice");
+const saveState = document.getElementById("save-state");
+const photoInput = document.getElementById("profile-photo");
 
-  let photoData = "";
-  let lastSaved = null;
+let currentUser = null;
+let photoData = "";
+let lastSaved = null;
 
-  function getInitials(name) {
-    const parts = (name || "US").trim().split(/\s+/).filter(Boolean);
-    return (
-      parts.length > 1
-        ? parts[0][0] + parts[parts.length - 1][0]
-        : (parts[0] || "US").slice(0,2)
-    ).toUpperCase();
+const fields = [
+  ...form.querySelectorAll(
+    'input:not([type="checkbox"]):not([type="file"]), select, textarea'
+  )
+].filter(field => field.id !== "email");
+
+const toggles = [...form.querySelectorAll('input[type="checkbox"]')];
+
+function showNotice(message) {
+  notice.textContent = message;
+  notice.classList.add("show");
+}
+
+function getInitials(name) {
+  const parts = (name || "US").trim().split(/\s+/).filter(Boolean);
+  return (parts.length > 1
+    ? parts[0][0] + parts[parts.length - 1][0]
+    : (parts[0] || "US").slice(0, 2)
+  ).toUpperCase();
+}
+
+function updateSummary() {
+  const fullName = document.getElementById("full-name").value.trim()
+    || currentUser?.user_metadata?.nome
+    || currentUser?.user_metadata?.name
+    || "Seu nome";
+
+  const displayName = document.getElementById("display-name").value.trim()
+    || fullName;
+
+  const email = currentUser?.email || "";
+
+  document.getElementById("banner-name").textContent = displayName;
+  document.getElementById("banner-email").textContent = email;
+  document.getElementById("top-name").textContent = displayName;
+  document.getElementById("top-email").textContent = email;
+
+  if (!photoData) {
+    const initials = getInitials(displayName);
+    document.getElementById("initials").textContent = initials;
+    document.getElementById("top-avatar").textContent = initials;
   }
+}
 
-  function showNotice(text) {
-    notice.textContent = text;
-    notice.classList.add("show");
-  }
-
-  function updateSummary() {
-    const fullName =
-      document.getElementById("full-name").value.trim() ||
-      "Seu nome completo";
-
-    const displayName =
-      document.getElementById("display-name").value.trim() ||
-      fullName;
-
-    const email =
-      document.getElementById("email").value.trim() ||
-      "Seu e-mail";
-
-    document.getElementById("banner-name").textContent = displayName;
-    document.getElementById("banner-email").textContent = email;
-    document.getElementById("top-name").textContent = displayName;
-
-    if (!photoData) {
-      const initials = getInitials(displayName);
-      const node = document.getElementById("initials");
-
-      if (node) node.textContent = initials;
-
-      document.getElementById("top-avatar").textContent = initials;
-    }
-  }
-
-  function readData() {
-    const data = {};
-
-    fields.forEach(field => {
-      data[field.id] = field.value;
-    });
-
-    toggles.forEach(toggle => {
-      data[toggle.id] = toggle.checked;
-    });
-
-    data.profilePhoto = photoData;
-    return data;
-  }
-
-  function renderPhoto(dataUrl) {
-    photoData = dataUrl || "";
-
-    const wrap = document.getElementById("photo-wrap");
-    const topAvatar = document.getElementById("top-avatar");
-
-    if (photoData) {
-      wrap.innerHTML = "";
-
-      const image = document.createElement("img");
-      image.src = photoData;
-      image.alt = "Foto de perfil";
-      wrap.appendChild(image);
-
-      topAvatar.innerHTML = "";
-
-      const smallImage = document.createElement("img");
-      smallImage.src = photoData;
-      smallImage.alt = "Foto de perfil";
-      topAvatar.appendChild(smallImage);
-    } else {
-      wrap.innerHTML = '<span id="initials">US</span>';
-    }
-
-    updateSummary();
-  }
-
-  function applyData(data) {
-    if (!data) return;
-
-    fields.forEach(field => {
-      if (typeof data[field.id] === "string") {
-        field.value = data[field.id];
-      }
-    });
-
-    toggles.forEach(toggle => {
-      if (typeof data[toggle.id] === "boolean") {
-        toggle.checked = data[toggle.id];
-      }
-    });
-
-    renderPhoto(data.profilePhoto || "");
-    updateSummary();
-  }
-
-  function loadData() {
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem(key) || "null"
-      );
-
-      if (saved) {
-        applyData(saved);
-        saveState.textContent = "Dados carregados deste navegador.";
-      } else {
-        saveState.textContent =
-          "Preencha os campos e clique em Salvar todas as informações.";
-      }
-    } catch (error) {
-      saveState.textContent = "Preencha os campos e salve suas informações.";
-    }
-
-    lastSaved = readData();
-  }
-
-  function markChanged() {
-    saveState.textContent = "Você tem alterações ainda não salvas.";
-    notice.classList.remove("show");
-    updateSummary();
-  }
-
-  /* SALVAR */
-  form.addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    if (!form.reportValidity()) return;
-
-    const data = readData();
-
-    try {
-      localStorage.setItem(key, JSON.stringify(data));
-      lastSaved = JSON.parse(JSON.stringify(data));
-
-      saveState.textContent = "Informações salvas neste navegador.";
-      showNotice("Tudo certo! Suas informações foram salvas neste navegador.");
-    } catch (error) {
-      showNotice("Não foi possível salvar. Escolha uma foto menor e tente novamente.");
-    }
-
-    updateSummary();
-  });
-
-  /* DESFAZER ALTERAÇÕES */
-  document.getElementById("undo-button").addEventListener("click", function() {
-    if (!lastSaved) {
-      showNotice("Ainda não há uma versão salva para recuperar.");
-      return;
-    }
-
-    if (!confirm("Desfazer as alterações e recuperar a última versão salva?")) {
-      return;
-    }
-
-    applyData(lastSaved);
-    saveState.textContent = "Última versão salva restaurada.";
-    showNotice("As alterações foram desfeitas.");
-  });
+function readData() {
+  const data = {};
 
   fields.forEach(field => {
-    field.addEventListener("input", markChanged);
+    data[field.id] = field.value;
   });
 
   toggles.forEach(toggle => {
-    toggle.addEventListener("change", markChanged);
+    data[toggle.id] = toggle.checked;
   });
 
-  /* FOTO DE PERFIL */
-  photoInput.addEventListener("change", function(event) {
-    const file = event.target.files && event.target.files[0];
+  return data;
+}
 
-    if (!file) return;
+function renderPhoto(dataUrl) {
+  photoData = dataUrl || "";
 
-    if (!file.type.startsWith("image/")) {
-      showNotice("Selecione um arquivo de imagem válido.");
-      photoInput.value = "";
-      return;
+  const wrap = document.getElementById("photo-wrap");
+  const avatar = document.getElementById("top-avatar");
+
+  if (photoData) {
+    wrap.innerHTML = "";
+    const image = document.createElement("img");
+    image.src = photoData;
+    image.alt = "Foto de perfil";
+    wrap.appendChild(image);
+
+    avatar.innerHTML = "";
+    const smallImage = document.createElement("img");
+    smallImage.src = photoData;
+    smallImage.alt = "Foto de perfil";
+    avatar.appendChild(smallImage);
+  } else {
+    wrap.innerHTML = '<span id="initials">US</span>';
+  }
+
+  updateSummary();
+}
+
+function applyData(data) {
+  if (!data) return;
+
+  fields.forEach(field => {
+    if (typeof data[field.id] === "string") {
+      field.value = data[field.id];
     }
-
-    if (file.size > 1200000) {
-      showNotice("Escolha uma foto de até 1,2 MB.");
-      photoInput.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-
-    reader.onload = function() {
-      renderPhoto(String(reader.result));
-      markChanged();
-      showNotice("Foto escolhida. Clique em Salvar todas as informações para guardá-la.");
-    };
-
-    reader.onerror = function() {
-      showNotice("Não foi possível carregar a foto.");
-    };
-
-    reader.readAsDataURL(file);
   });
 
-  /* APAGAR DADOS */
-  document.getElementById("clear-profile").addEventListener("click", function() {
-    if (!confirm("Apagar as informações do perfil salvas neste navegador?")) {
-      return;
+  toggles.forEach(toggle => {
+    if (typeof data[toggle.id] === "boolean") {
+      toggle.checked = data[toggle.id];
     }
+  });
 
-    localStorage.removeItem(key);
-    form.reset();
-    photoInput.value = "";
+  updateSummary();
+}
+
+function markChanged() {
+  saveState.textContent = "Você tem alterações ainda não salvas.";
+  notice.classList.remove("show");
+  updateSummary();
+}
+
+async function loadProfile() {
+  const { data: { user }, error } = await supabase.auth.getUser();
+
+  if (error || !user) {
+    window.location.href = "index.html";
+    return;
+  }
+
+  currentUser = user;
+  document.getElementById("email").value = user.email || "";
+
+  const metadata = user.user_metadata || {};
+  const profile = metadata.agrotrator_profile || {};
+
+  if (profile && typeof profile === "object") {
+    applyData(profile);
+  }
+
+  // Usa o nome cadastrado na conta quando o perfil ainda não tem nome.
+  if (!document.getElementById("full-name").value) {
+    document.getElementById("full-name").value =
+      metadata.nome || metadata.name || "";
+  }
+
+  // A foto é guardada separadamente por usuário neste dispositivo.
+  const photoKey = "agrotrator_profile_photo_" + user.id;
+
+  try {
+    const savedPhoto = localStorage.getItem(photoKey);
+    renderPhoto(savedPhoto || "");
+  } catch (e) {
     renderPhoto("");
+  }
 
-    lastSaved = readData();
+  updateSummary();
+  lastSaved = readData();
+  saveState.textContent = "Seus dados foram carregados da sua conta.";
+}
 
-    saveState.textContent = "Dados locais apagados.";
-    showNotice("Os dados salvos por esta tela foram apagados deste navegador.");
+form.addEventListener("submit", async function(event) {
+  event.preventDefault();
 
-    updateSummary();
+  if (!form.reportValidity()) return;
+  if (!currentUser) {
+    showNotice("Sua conta não foi carregada. Atualize a página e tente novamente.");
+    return;
+  }
+
+  const data = readData();
+  const fullName = document.getElementById("full-name").value.trim();
+
+  saveState.textContent = "Salvando suas informações...";
+  const { error } = await supabase.auth.updateUser({
+    data: {
+      nome: fullName,
+      agrotrator_profile: data
+    }
   });
 
-  /* NAVEGAR PELAS SEÇÕES */
-  document.querySelectorAll(".tab").forEach(tab => {
-    tab.addEventListener("click", function() {
-      document.querySelectorAll(".tab").forEach(item => {
-        item.classList.remove("active");
-      });
+  if (error) {
+    console.error(error);
+    showNotice("Não foi possível salvar seus dados: " + error.message);
+    saveState.textContent = "Erro ao salvar.";
+    return;
+  }
 
-      tab.classList.add("active");
+  // Atualiza o objeto local com os dados mais recentes.
+  const { data: refreshed } = await supabase.auth.getUser();
+  if (refreshed?.user) currentUser = refreshed.user;
 
-      const section = document.getElementById(tab.dataset.target);
+  // Foto fica no navegador, separada por usuário.
+  try {
+    const photoKey = "agrotrator_profile_photo_" + currentUser.id;
+    if (photoData) localStorage.setItem(photoKey, photoData);
+    else localStorage.removeItem(photoKey);
+  } catch (e) {
+    showNotice("Perfil salvo, mas não foi possível guardar a foto neste dispositivo.");
+  }
 
-      if (section) {
-        section.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
-    });
+  lastSaved = readData();
+  updateSummary();
+  saveState.textContent = "Informações salvas na sua conta.";
+  showNotice("Pronto! Seus dados foram salvos na sua conta AgroTrator.");
+});
+
+document.getElementById("undo-button").addEventListener("click", function() {
+  if (!lastSaved) {
+    showNotice("Não há informações salvas para recuperar.");
+    return;
+  }
+
+  if (!confirm("Desfazer as alterações e recuperar os últimos dados salvos?")) return;
+
+  applyData(lastSaved);
+  saveState.textContent = "Última versão salva restaurada.";
+  showNotice("As alterações foram desfeitas.");
+});
+
+fields.forEach(field => {
+  field.addEventListener("input", markChanged);
+  field.addEventListener("change", markChanged);
+});
+
+toggles.forEach(toggle => {
+  toggle.addEventListener("change", markChanged);
+});
+
+photoInput.addEventListener("change", function(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    showNotice("Selecione um arquivo de imagem válido.");
+    photoInput.value = "";
+    return;
+  }
+
+  if (file.size > 1200000) {
+    showNotice("Escolha uma foto de até 1,2 MB.");
+    photoInput.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function() {
+    renderPhoto(String(reader.result));
+    markChanged();
+    showNotice("Foto escolhida. Clique em Salvar todas as informações.");
+  };
+
+  reader.onerror = function() {
+    showNotice("Não foi possível carregar a foto.");
+  };
+
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("clear-profile").addEventListener("click", async function() {
+  if (!currentUser) return;
+
+  if (!confirm("Apagar os dados do perfil desta conta? Essa ação não apaga seus tratores, manutenções ou abastecimentos.")) {
+    return;
+  }
+
+  const { error } = await supabase.auth.updateUser({
+    data: {
+      nome: "",
+      agrotrator_profile: {}
+    }
   });
 
-  loadData();
-})();
+  if (error) {
+    showNotice("Erro ao apagar os dados: " + error.message);
+    return;
+  }
+
+  form.reset();
+  document.getElementById("email").value = currentUser.email || "";
+  document.getElementById("country").value = "Brasil";
+
+  const photoKey = "agrotrator_profile_photo_" + currentUser.id;
+  try {
+    localStorage.removeItem(photoKey);
+  } catch (e) {}
+
+  photoInput.value = "";
+  renderPhoto("");
+  lastSaved = readData();
+  updateSummary();
+
+  saveState.textContent = "Dados do perfil apagados.";
+  showNotice("Os dados do perfil foram apagados. Sua conta continua ativa.");
+});
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", function() {
+    document.querySelectorAll(".tab").forEach(item => item.classList.remove("active"));
+    tab.classList.add("active");
+
+    const section = document.getElementById(tab.dataset.target);
+    if (section) {
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+});
+
+// Verifica se o usuário sair da conta em outra aba.
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT" || !session) {
+    window.location.href = "index.html";
+  }
+});
+
+loadProfile().catch(error => {
+  console.error(error);
+  saveState.textContent = "Não foi possível carregar seu perfil.";
+  showNotice("Ocorreu um erro ao carregar os dados. Atualize a página e tente novamente.");
+});
 </script>
 </body>
 </html>
