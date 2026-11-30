@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -5,7 +6,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AgroTrator - Início</title>
+    <title>AgroTrator | Gestão inteligente para o campo</title>
+
+    <meta name="description" content="AgroTrator: tecnologia e praticidade para gerenciar tratores, manutenções, abastecimentos e operações agrícolas.">
+
+    <meta name="google-site-verification" content="iUquO-FVjCuty8Z6HhT4j3_G6PWe8SnVR6LadPS8EAI" />
+
+    <meta name="theme-color" content="#123b25">
 
     <style>
         * {
@@ -14,35 +21,31 @@
             box-sizing: border-box;
         }
 
-        html,
-        body {
-            width: 100%;
-            min-height: 100%;
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             font-family: Arial, Helvetica, sans-serif;
-            background: #004d20;
+            background: #123b25;
+            color: white;
             overflow-x: hidden;
         }
 
-        /* TELA INICIAL EM TAMANHO DE COMPUTADOR */
-
         .tela {
             position: relative;
-            width: 100%;
             min-height: 100vh;
             min-height: 100dvh;
             overflow: hidden;
-            background: #004d20;
             isolation: isolate;
+            background: #123b25;
         }
 
         /* IMAGEM DE FUNDO */
 
         .fundo {
             position: absolute;
-            z-index: 1;
+            z-index: -3;
             inset: 0;
             width: 100%;
             height: 100%;
@@ -50,154 +53,315 @@
             object-position: center;
         }
 
-        /* CAMADA SOBRE O FUNDO */
+        /* SOBREPOSIÇÃO */
 
         .sombra {
             position: absolute;
-            z-index: 2;
+            z-index: -2;
             inset: 0;
-            background: linear-gradient(
-                to bottom,
-                rgba(0, 0, 0, 0.08),
-                transparent 45%,
-                rgba(0, 0, 0, 0.25)
-            );
-            pointer-events: none;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(4, 30, 16, 0.91) 0%,
+                    rgba(4, 30, 16, 0.73) 48%,
+                    rgba(4, 30, 16, 0.35) 100%
+                ),
+                linear-gradient(
+                    to top,
+                    rgba(0, 0, 0, 0.48),
+                    transparent 45%
+                );
         }
 
-        /* CONTEÚDO DA TELA */
+        /* CONTEÚDO */
 
         .conteudo {
-            position: relative;
-            z-index: 3;
-            width: 100%;
+            width: min(1200px, 90%);
             min-height: 100vh;
             min-height: 100dvh;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
         }
 
-        /* NOME DO PROJETO */
+        /* CABEÇALHO */
+
+        .cabecalho {
+            width: 100%;
+            min-height: 95px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
 
         .marca {
-            position: absolute;
-            top: 28px;
-            left: 5%;
-            color: white;
-            font-size: 28px;
-            font-weight: bold;
-            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            font-size: 29px;
+            font-weight: 900;
+            letter-spacing: -1px;
         }
 
         .marca span {
             color: #ff9800;
         }
 
-        /* LOGOTIPO */
-
-        .logo {
-            position: absolute;
-            top: 12%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: clamp(180px, 22vw, 300px);
-            max-height: 32vh;
-            object-fit: contain;
-            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-        }
-
-        /* BOTÃO ENTRAR */
-
-        .area-botao {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 10%;
+        .etiqueta {
             display: flex;
-            justify-content: center;
-            padding: 0 20px;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
         }
+
+        .ponto {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #7ee787;
+            box-shadow: 0 0 12px #7ee787;
+        }
+
+        /* ÁREA PRINCIPAL */
+
+        .principal {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            align-items: center;
+            gap: 30px;
+            padding: 45px 0 65px;
+        }
+
+        .texto {
+            max-width: 620px;
+        }
+
+        .tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 16px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: 30px;
+            background: rgba(255,255,255,0.09);
+            color: #ffd08a;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+        }
+
+        .texto h1 {
+            font-size: clamp(38px, 5vw, 66px);
+            line-height: 1.08;
+            font-weight: 900;
+            letter-spacing: -2px;
+            margin-bottom: 23px;
+        }
+
+        .texto h1 span {
+            color: #ff9800;
+        }
+
+        .descricao {
+            max-width: 510px;
+            color: rgba(255,255,255,0.86);
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        /* BOTÃO */
 
         .botao-entrar {
-            width: 220px;
-            min-height: 56px;
-            display: flex;
-            justify-content: center;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
-
+            justify-content: center;
+            gap: 13px;
+            min-width: 230px;
+            min-height: 60px;
+            padding: 0 28px;
+            border-radius: 10px;
             background: #f57c00;
             color: white;
-
-            border-radius: 9px;
             text-decoration: none;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
-
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-            transition: background 0.2s, transform 0.2s;
+            box-shadow: 0 9px 25px rgba(245,124,0,0.30);
+            transition: 0.25s;
         }
 
         .botao-entrar:hover {
-            background: #d96500;
-            transform: translateY(-3px);
+            background: #ff941f;
+            transform: translateY(-4px);
+            box-shadow: 0 13px 30px rgba(245,124,0,0.42);
+        }
+
+        .seta {
+            font-size: 24px;
+            transition: transform 0.25s;
+        }
+
+        .botao-entrar:hover .seta {
+            transform: translateX(5px);
         }
 
         .botao-entrar:focus-visible {
             outline: 3px solid white;
-            outline-offset: 4px;
+            outline-offset: 5px;
         }
 
-        .icone-entrar {
-            font-size: 24px;
+        /* LOGO */
+
+        .area-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
 
-        /* COMPUTADORES */
+        .logo {
+            width: min(100%, 390px);
+            max-height: 420px;
+            object-fit: contain;
+            filter: drop-shadow(0 15px 30px rgba(0,0,0,0.38));
+            animation: aparecer 1s ease;
+        }
 
-        @media (min-width: 1000px) {
-            .marca {
-                font-size: 32px;
-                top: 32px;
-                left: 6%;
+        /* RODAPÉ */
+
+        .rodape {
+            min-height: 65px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            border-top: 1px solid rgba(255,255,255,0.16);
+            color: rgba(255,255,255,0.72);
+            font-size: 12px;
+        }
+
+        .rodape strong {
+            color: white;
+        }
+
+        /* ANIMAÇÃO */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 850px) {
+            .principal {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 15px;
+                padding: 35px 0;
+            }
+
+            .texto {
+                margin: auto;
+            }
+
+            .descricao {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .area-logo {
+                grid-row: 1;
             }
 
             .logo {
-                top: 9%;
-                width: clamp(230px, 23vw, 340px);
+                width: 230px;
+                max-height: 230px;
             }
 
-            .area-botao {
-                bottom: 12%;
-            }
-
-            .botao-entrar {
-                width: 250px;
-                min-height: 62px;
-                font-size: 20px;
+            .texto h1 {
+                font-size: 48px;
             }
         }
 
         /* CELULARES */
 
         @media (max-width: 600px) {
+            .conteudo {
+                width: 88%;
+            }
+
+            .cabecalho {
+                min-height: 75px;
+            }
+
             .marca {
-                top: 20px;
-                left: 20px;
-                font-size: 22px;
+                font-size: 24px;
+            }
+
+            .etiqueta {
+                font-size: 10px;
+            }
+
+            .principal {
+                padding: 25px 0 35px;
+            }
+
+            .area-logo {
+                padding: 5px;
             }
 
             .logo {
-                top: 18%;
-                width: 190px;
-                max-width: 65vw;
+                width: 180px;
+                max-height: 190px;
             }
 
-            .area-botao {
-                bottom: 9%;
+            .tag {
+                font-size: 10px;
+                margin-bottom: 17px;
+            }
+
+            .texto h1 {
+                font-size: 39px;
+                letter-spacing: -1.5px;
+            }
+
+            .descricao {
+                font-size: 14px;
+                line-height: 1.7;
             }
 
             .botao-entrar {
-                width: 190px;
-                min-height: 50px;
-                font-size: 16px;
+                width: 100%;
+                min-height: 55px;
+            }
+
+            .rodape {
+                min-height: 60px;
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                padding: 12px 0;
+                gap: 7px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation: none !important;
+                scroll-behavior: auto !important;
+                transition: none !important;
             }
         }
     </style>
@@ -218,25 +382,72 @@
 
         <div class="conteudo">
 
-            <!-- NOME DO PROJETO -->
-            <div class="marca">
-                Agro<span>Trator</span>
-            </div>
+            <!-- CABEÇALHO -->
+            <header class="cabecalho">
 
-            <!-- LOGOTIPO -->
-            <img
-                src="imagens/imagens/logo.png.png"
-                alt="Logo AgroTrator"
-                class="logo"
-            >
+                <div class="marca">
+                    Agro<span>Trator</span>
+                </div>
 
-            <!-- BOTÃO QUE ABRE A TELA HOME -->
-            <div class="area-botao">
-                <a href="home.html" class="botao-entrar">
-                    <span class="icone-entrar">⇥</span>
-                    <span>Entrar</span>
-                </a>
-            </div>
+                <div class="etiqueta">
+                    <span class="ponto"></span>
+                    Tecnologia para o campo
+                </div>
+
+            </header>
+
+            <!-- APRESENTAÇÃO -->
+            <section class="principal">
+
+                <div class="texto">
+
+                    <div class="tag">
+                        🚜 Gestão agrícola inteligente
+                    </div>
+
+                    <h1>
+                        Gestão inteligente
+                        <span>para o campo.</span>
+                    </h1>
+
+                    <p class="descricao">
+                        Organize sua frota, acompanhe seus tratores,
+                        controle manutenções e abastecimentos em um só lugar.
+                        Mais praticidade e tecnologia para sua gestão agrícola.
+                    </p>
+
+                    <a href="home.html" class="botao-entrar">
+                        Acessar o sistema
+                        <span class="seta">→</span>
+                    </a>
+
+                </div>
+
+                <!-- LOGOTIPO -->
+                <div class="area-logo">
+
+                    <img
+                        src="imagens/imagens/logo.png.png"
+                        alt="Logotipo AgroTrator"
+                        class="logo"
+                    >
+
+                </div>
+
+            </section>
+
+            <!-- RODAPÉ -->
+            <footer class="rodape">
+
+                <span>
+                    <strong>AgroTrator</strong> — Tecnologia e inovação no campo.
+                </span>
+
+                <span>
+                    © 2026 AgroTrator. Todos os direitos reservados.
+                </span>
+
+            </footer>
 
         </div>
 
