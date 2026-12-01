@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AgroTrator - Manutenção</title>
+<title>AgroTrator - Manutencao</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -79,7 +79,7 @@ main{padding:0 12px}
     <nav>
         <a class="nav-link" href="principal.html">🏠 Início</a>
         <a class="nav-link" href="tratores.html">🚜 Tratores</a>
-        <a class="nav-link active" href="manutencao.html">🔧 Manutenção</a>
+        <a class="nav-link active" href="manutencao.html">🔧 Manutencao</a>
         <a class="nav-link" href="abastecimento.html">⛽ Abastecimento</a>
         <a class="nav-link" href="oficina.html">🛠️ Oficina</a>
         <a class="nav-link" href="mapa.html">📍 GPS e mapa</a>
@@ -92,14 +92,14 @@ main{padding:0 12px}
 <div class="content">
 
 <header>
-    <h1>🔧 Manutenção</h1>
+    <h1>🔧 Manutencao</h1>
     <button id="logout">Sair da conta</button>
 </header>
 
 <main>
 
 <section class="stats">
-    <div class="stat"><span>Total de manutenções</span><strong id="stat-total">0</strong></div>
+    <div class="stat"><span>Total de manutencao</span><strong id="stat-total">0</strong></div>
     <div class="stat"><span>Pendentes</span><strong id="stat-pending">0</strong></div>
     <div class="stat"><span>Em andamento</span><strong id="stat-progress">0</strong></div>
     <div class="stat"><span>Concluídas</span><strong id="stat-done">0</strong></div>
@@ -108,7 +108,7 @@ main{padding:0 12px}
 </section>
 
 <section class="panel">
-    <h2 id="form-title">Cadastrar manutenção</h2>
+    <h2 id="form-title">Cadastrar manutencao</h2>
 
     <form id="maintenance-form">
         <div class="field">
@@ -124,7 +124,7 @@ main{padding:0 12px}
         </div>
 
         <div class="field">
-            <label for="type">Tipo de manutenção</label>
+            <label for="type">Tipo de manutencao</label>
             <select id="type" required>
                 <option value="">Selecione</option>
                 <option>Preventiva</option>
@@ -157,7 +157,7 @@ main{padding:0 12px}
         </div>
 
         <div class="field">
-            <label for="next-date">Próxima manutenção</label>
+            <label for="next-date">Próxima manutencao</label>
             <input type="date" id="next-date">
         </div>
 
@@ -178,7 +178,7 @@ main{padding:0 12px}
     </form>
 
     <div class="actions">
-        <button class="btn btn-primary" id="save-button" type="submit" form="maintenance-form">Salvar manutenção</button>
+        <button class="btn btn-primary" id="save-button" type="submit" form="maintenance-form">Salvar manutencao</button>
         <button class="btn btn-secondary" id="cancel-edit" type="button" hidden>Cancelar edição</button>
     </div>
 
@@ -186,10 +186,10 @@ main{padding:0 12px}
 </section>
 
 <section class="panel">
-    <h2>Histórico de manutenções</h2>
+    <h2>Histórico de manutencao</h2>
 
     <div class="filters">
-        <input type="search" id="search" placeholder="Pesquisar manutenção...">
+        <input type="search" id="search" placeholder="Pesquisar manutencao...">
 
         <select id="filter-status">
             <option value="">Todas as situações</option>
@@ -357,7 +357,7 @@ function renderizarTabela() {
     const corpo = $("maintenance-body");
 
     if (!filtrados.length) {
-        corpo.innerHTML = '<tr><td colspan="7" class="empty">Nenhuma manutenção encontrada.</td></tr>';
+        corpo.innerHTML = '<tr><td colspan="7" class="empty">Nenhuma manutencao encontrada.</td></tr>';
         return;
     }
 
@@ -381,8 +381,8 @@ function limparFormulario() {
     $("maintenance-form").reset();
     $("service-date").value = new Date().toISOString().slice(0,10);
     editandoId = null;
-    $("form-title").textContent = "Cadastrar manutenção";
-    $("save-button").textContent = "Salvar manutenção";
+    $("form-title").textContent = "Cadastrar manutencao";
+    $("save-button").textContent = "Salvar manutencao";
     $("cancel-edit").hidden = true;
 }
 
@@ -399,8 +399,8 @@ function preencherFormulario(r) {
     $("notes").value = r.notes || "";
 
     editandoId = r.id;
-    $("form-title").textContent = "Editar manutenção";
-    $("save-button").textContent = "Atualizar manutenção";
+    $("form-title").textContent = "Editar manutencao";
+    $("save-button").textContent = "Atualizar manutencao";
     $("cancel-edit").hidden = false;
     window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -412,7 +412,7 @@ $("maintenance-form").addEventListener("submit",async event => {
     const tratorSelecionado = tratores.find(t => t.id === tratorId);
 
     if (!tratorSelecionado) {
-        mensagem("Cadastre um trator antes de registrar uma manutenção.",true);
+        mensagem("Cadastre um trator antes de registrar uma manutencao.",true);
         return;
     }
 
@@ -440,7 +440,7 @@ $("maintenance-form").addEventListener("submit",async event => {
     }
 
     $("save-button").disabled = true;
-    mensagem("Salvando manutenção...");
+    mensagem("Salvando manutencao...");
 
     try {
         let resultado;
@@ -458,7 +458,7 @@ $("maintenance-form").addEventListener("submit",async event => {
 
         limparFormulario();
         await carregarManutencoes();
-        mensagem("Manutenção salva com sucesso!");
+        mensagem("Manutencao salva com sucesso!");
 
     } catch (error) {
         console.error(error);
@@ -480,7 +480,7 @@ $("maintenance-body").addEventListener("click",async event => {
     if (excluir) {
         const id = excluir.dataset.delete;
 
-        if (!confirm("Deseja realmente excluir esta manutenção?")) return;
+        if (!confirm("Deseja realmente excluir esta manutencao?")) return;
 
         const {error} = await supabase.from("manutencoes")
             .delete()
@@ -493,7 +493,7 @@ $("maintenance-body").addEventListener("click",async event => {
         }
 
         await carregarManutencoes();
-        mensagem("Manutenção excluída com sucesso!");
+        mensagem("Manutencao excluída com sucesso!");
     }
 });
 

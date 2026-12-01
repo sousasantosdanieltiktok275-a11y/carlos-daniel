@@ -147,7 +147,7 @@ button{cursor:pointer}
       <div class="nav-list">
         <a class="nav-link" href="principal.html"><span class="nav-icon">🏠</span>Início</a>
         <a class="nav-link" href="tratores.html"><span class="nav-icon">🚜</span>Tratores</a>
-        <a class="nav-link" href="manutenção.html"><span class="nav-icon">🔧</span>Manutenção</a>
+        <a class="nav-link" href="manutencao.html"><span class="nav-icon">🔧</span>Manutencao</a>
         <a class="nav-link" href="abastecimento.html"><span class="nav-icon">⛽</span>Abastecimento</a>
         <a class="nav-link" href="oficina.html"><span class="nav-icon">🛠️</span>Oficina</a>
         <a class="nav-link" href="mapa.html"><span class="nav-icon">📍</span>GPS e mapa</a>
@@ -369,7 +369,7 @@ button{cursor:pointer}
               </div>
               <div class="preference-row">
                 <div class="setting-icon">🔧</div>
-                <div class="setting-copy"><strong>Alertas de manutenção</strong><span>Lembretes de revisões e serviços</span></div>
+                <div class="setting-copy"><strong>Alertas de manutencao</strong><span>Lembretes de revisões e serviços</span></div>
                 <label class="switch"><input type="checkbox" id="maintenance-alerts" checked><span class="slider"></span></label>
               </div>
               <div class="preference-row">
@@ -389,7 +389,7 @@ button{cursor:pointer}
             <section class="panel">
               <div class="panel-header"><div><h2>Acesso rápido</h2><p>Outras áreas do AgroTrator.</p></div></div>
               <a class="quick-link" href="tratores.html"><div class="setting-icon">🚜</div><strong>Minha frota</strong><span>›</span></a>
-              <a class="quick-link" href="manutenção.html"><div class="setting-icon">🔧</div><strong>Manutenção</strong><span>›</span></a>
+              <a class="quick-link" href="manutencao.html"><div class="setting-icon">🔧</div><strong>Manutencao</strong><span>›</span></a>
               <a class="quick-link" href="oficina.html"><div class="setting-icon">🛠️</div><strong>Oficinas</strong><span>›</span></a>
               <a class="quick-link" href="mapa.html"><div class="setting-icon">📍</div><strong>GPS e mapa</strong><span>›</span></a>
             </section>
@@ -679,7 +679,7 @@ photoInput.addEventListener("change", function(event) {
 document.getElementById("clear-profile").addEventListener("click", async function() {
   if (!currentUser) return;
 
-  if (!confirm("Apagar os dados do perfil desta conta? Essa ação não apaga seus tratores, manutenções ou abastecimentos.")) {
+  if (!confirm("Apagar os dados do perfil desta conta? Essa ação não apaga seus tratores, manutencoes ou abastecimentos.")) {
     return;
   }
 
